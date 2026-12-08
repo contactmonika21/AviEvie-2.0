@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avievie women's category, Atelier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EC}
+a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #2B211C; background: #F6F2EC; min-height: 100vh">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid #E2D9CC">
+<nav aria-label="Main" style="display: flex; gap: 28px; font-size: 13px; letter-spacing: 0.06em; flex-wrap: wrap"><a href="Category.dc.html" style="border-bottom: 1px solid #2B211C">Women</a><a href="#">Men</a><a href="#">New in</a><a href="Main.dc.html">Our story</a></nav>
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; letter-spacing: 0.24em">AVIEVIE</a>
+<div style="display: flex; gap: 22px; font-size: 13px"><a href="#">Search</a><a href="#">Account</a><a href="Bag.dc.html">Bag (1)</a></div>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 32px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 64px; line-height: 1">Women</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A4D44; max-width: 620px">Woollen co-ords, satin dresses and sharp vest coats for winter, made in small runs in India.</p>
+</section>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid #D9CFC2; border-bottom: 1px solid #D9CFC2">
+<div role="group" aria-label="Filter by type" style="display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 0">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 20px; font-size: 13px; align-items: center">
+<span style="color: #6E6158">{{countLabel}}</span>
+<label for="sort" style="display: flex; gap: 8px; align-items: center">Sort
+<select id="sort" style="height: 40px; border: 1px solid #CFC3B3; background: #F6F2EC; font: inherit; padding: 0 10px; color: #2B211C"><option>Newest</option><option>Price, low to high</option><option>Price, high to low</option></select></label>
+</div>
+</div>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 36px 40px 96px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 20px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="8">
+<a href="Product.dc.html" style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 4; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; color: #6E6158; font-size: 13px; margin-bottom: 6px">Product photo
+<sc-if value="{{p.isNew}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 12px; left: 12px; background: #F6F2EC; padding: 4px 10px; font-size: 11px; letter-spacing: 0.14em; color: #2B211C">NEW</span></sc-if>
+</div>
+<span style="font-size: 14px; line-height: 1.4">{{p.name}}</span>
+<span style="font-size: 14px; color: #5A4D44">₹[PRICE]</span>
+<span style="font-size: 12px; color: #6E6158">{{p.colours}}</span>
+</a>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; margin-top: 56px">
+<button style="height: 52px; padding: 0 40px; border: 1px solid #2B211C; background: transparent; font: inherit; font-size: 13px; letter-spacing: 0.12em; cursor: pointer">LOAD MORE</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() {
+const sel = (this.state && this.state.type) || 'all';
+const all = [
+{ name: 'Black & Gold Woollen Co-ord Set', type: 'coord', colours: '1 colour', isNew: true },
+{ name: 'Grey Midi Woollen Dress', type: 'dress', colours: '1 colour', isNew: true },
+{ name: 'Red Satin Dress', type: 'dress', colours: '1 colour', isNew: false },
+{ name: 'Light Brown Vest Coat with Trouser', type: 'vest', colours: '4 colours', isNew: false },
+{ name: 'Off-White Woollen Co-ord Set', type: 'coord', colours: '1 colour', isNew: false },
+{ name: 'Golden Woollen Midi Skirt', type: 'top', colours: '1 colour', isNew: true },
+{ name: 'Black Mini Full-Sleeve Dress', type: 'dress', colours: '1 colour', isNew: false },
+{ name: 'Khaki Lapel Collar Top', type: 'top', colours: '2 colours', isNew: false },
+{ name: 'Deep Chocolate Blazer Skirt Dress', type: 'dress', colours: '1 colour', isNew: false },
+{ name: 'Black Vest Coat', type: 'vest', colours: '4 colours', isNew: false },
+{ name: 'Chocolate Brown Formal Co-ord Set', type: 'coord', colours: '1 colour', isNew: false },
+{ name: 'Black Woollen One-Shoulder Top', type: 'top', colours: '1 colour', isNew: true }
+];
+const typeList = [['all', 'All'], ['dress', 'Dresses'], ['coord', 'Co-ord sets'], ['vest', 'Vest coats'], ['top', 'Tops & skirts']];
+const types = typeList.map(([id, label]) => {
+const on = id === sel;
+return { label, on, bg: on ? '#2B211C' : 'transparent', fg: on ? '#F6F2EC' : '#2B211C', border: on ? '#2B211C' : '#CFC3B3', pick: () => this.setState({ type: id }) };
+});
+const items = all.filter((p) => sel === 'all' || p.type === sel).map((p, i) => ({ ...p, tint: i % 2 ? '#E1D7C8' : '#E9E1D5' }));
+return { types, items, countLabel: items.length + ' pieces' };
+}
+}
+</script>
+</body>
+</html>

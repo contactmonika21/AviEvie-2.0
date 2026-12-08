@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avievie product page, Atelier</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F2EC}
+a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #2B211C; background: #F6F2EC; min-height: 100vh">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid #E2D9CC">
+<nav aria-label="Main" style="display: flex; gap: 28px; font-size: 13px; letter-spacing: 0.06em; flex-wrap: wrap"><a href="Category.dc.html">Women</a><a href="#">Men</a><a href="#">New in</a><a href="Main.dc.html">Our story</a></nav>
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', serif; font-size: 34px; letter-spacing: 0.24em">AVIEVIE</a>
+<div style="display: flex; gap: 22px; font-size: 13px"><a href="#">Search</a><a href="#">Account</a><a href="Bag.dc.html">Bag ({{bagCount}})</a></div>
+</header>
+
+<nav aria-label="Breadcrumb" style="max-width: 1360px; margin: 0 auto; padding: 20px 40px; font-size: 13px; color: #6E6158"><a href="Main.dc.html" style="color: #6E6158">Home</a> / <a href="Category.dc.html" style="color: #6E6158">Women</a> / <a href="Category.dc.html" style="color: #6E6158">Co-ord sets</a></nav>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div data-picture-slot style="grid-column: span 2; width: 100%; aspect-ratio: 4 / 5; background: #E4DACB; display: flex; align-items: center; justify-content: center; color: #6E6158; font-size: 14px">Front, on model</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E9E1D5; display: flex; align-items: center; justify-content: center; color: #6E6158; font-size: 13px">Back view</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E1D7C8; display: flex; align-items: center; justify-content: center; color: #6E6158; font-size: 13px">Fabric close-up</div>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; color: #8A6A3F">CO-ORD SET</p>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 46px; line-height: 1.08">Black &amp; Gold Woollen Co-ord Set</h1>
+<p style="margin: 0; font-size: 18px">₹[PRICE] <span style="font-size: 13px; color: #6E6158">incl. all taxes</span></p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span>Size: <strong style="font-weight: 500">{{sizeLabel}}</strong></span><a href="#" style="border-bottom: 1px solid #2B211C">Size guide</a></div>
+<div role="group" aria-label="Size" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="min-width: 56px; height: 48px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}">{{s.id}}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6E6158">Model is 5'7" and wears S.</p>
+</div>
+
+<button onClick="{{addToBag}}" style="height: 56px; border: 0; background: #2B211C; color: #F6F2EC; font: inherit; font-size: 14px; letter-spacing: 0.12em; cursor: pointer">{{addLabel}}</button>
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 1px solid #2B211C; font-size: 14px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B211C" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>Ask about this piece on WhatsApp</a>
+
+<div style="display: flex; flex-direction: column; gap: 8px; background: #EDE6DB; padding: 18px 20px; font-size: 14px; line-height: 1.5">
+<label for="pin" style="font-weight: 500">Check delivery</label>
+<div style="display: flex; gap: 8px"><input id="pin" inputmode="numeric" placeholder="Pincode" style="flex: 1; min-width: 0; height: 44px; border: 1px solid #CFC3B3; background: #F6F2EC; padding: 0 12px; font: inherit"><button style="height: 44px; padding: 0 18px; border: 1px solid #2B211C; background: transparent; font: inherit; cursor: pointer">Check</button></div>
+<span style="color: #5A4D44">Usually ships in [X] days · Cash on delivery available · [N]-day returns</span>
+</div>
+
+<div style="border-top: 1px solid #D9CFC2">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid #D9CFC2">
+<button onClick="{{t.toggle}}" aria-expanded="{{t.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border: 0; background: transparent; font: inherit; font-size: 14px; letter-spacing: 0.06em; color: #2B211C; cursor: pointer"><span>{{t.title}}</span><span aria-hidden="true">{{t.sign}}</span></button>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 18px; font-size: 14px; line-height: 1.7; color: #5A4D44">{{t.body}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 112px auto 0; padding: 0 40px 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px">Complete the look</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<sc-for list="{{related}}" as="r" hint-placeholder-count="4">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px"><div style="width: 100%; aspect-ratio: 3 / 4; background: {{r.tint}}; display: flex; align-items: center; justify-content: center; color: #6E6158; font-size: 13px">Product photo</div><span style="font-size: 14px">{{r.name}}</span><span style="font-size: 14px; color: #5A4D44">₹[PRICE]</span></a>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const size = st.size || null;
+const open = st.open == null ? 0 : st.open;
+const sizes = ['XS', 'S', 'M', 'L', 'XL'].map((id) => {
+const on = id === size;
+return { id, on, bg: on ? '#2B211C' : 'transparent', fg: on ? '#F6F2EC' : '#2B211C', border: on ? '#2B211C' : '#CFC3B3', pick: () => this.setState({ size: id, added: false }) };
+});
+const tabData = [
+['Details', 'Two-piece set: structured top and matching skirt in a soft wool blend with gold accents. [Fabric %, lining].'],
+['Fit and care', 'Regular fit, true to size. Dry clean only. Store folded.'],
+['Shipping and returns', 'Ships across India in [X] days. Free returns or exchange within [N] days of delivery.']
+];
+const tabs = tabData.map(([title, body], i) => ({ title, body, open: open === i, sign: open === i ? '−' : '+', toggle: () => this.setState({ open: open === i ? -1 : i }) }));
+const related = ['Golden Woollen Midi Skirt', 'Black Woollen One-Shoulder Top', 'Black Vest Coat', 'Off-White Woollen Co-ord Set'].map((name, i) => ({ name, tint: i % 2 ? '#E1D7C8' : '#E9E1D5' }));
+return {
+sizes, tabs, related,
+sizeLabel: size || 'Select',
+bagCount: st.added ? 1 : 0,
+addLabel: st.added ? 'ADDED TO BAG' : (size ? 'ADD TO BAG' : 'SELECT A SIZE'),
+addToBag: () => { if (size) this.setState({ added: true }); }
+};
+}
+}
+</script>
+</body>
+</html>
