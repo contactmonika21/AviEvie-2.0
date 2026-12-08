@@ -39,7 +39,7 @@ a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
 <a href="#" style="border: 1px solid #2B211C; padding: 15px 30px; font-size: 13px; letter-spacing: 0.1em">SHOP MEN</a>
 </div>
 </div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #E4DACB; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 14px">Hero: on-model, woollen co-ord, natural light</div>
+<img src="/_blob/34841e5fc66ddc41abcd0863e3bf33de" alt="Model in an off-white woollen co-ord set" style="width: 100%; aspect-ratio: 4 / 5; background: #E4DACB; font-size: 14px; display: block; object-fit: cover; object-position: center top">
 </section>
 
 <section style="max-width: 1360px; margin: 96px auto 0; padding: 0 40px">
@@ -48,10 +48,10 @@ a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
 <a href="#" style="font-size: 13px; border-bottom: 1px solid #2B211C; padding-bottom: 2px">View all</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<a href="#" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E9E1D5; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 13px">Dresses</div><span style="font-size: 14px; letter-spacing: 0.06em">Dresses</span></a>
-<a href="#" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E1D7C8; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 13px">Co-ord sets</div><span style="font-size: 14px; letter-spacing: 0.06em">Co-ord sets</span></a>
-<a href="#" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E9E1D5; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 13px">Vest coats</div><span style="font-size: 14px; letter-spacing: 0.06em">Vest coats</span></a>
-<a href="#" style="display: flex; flex-direction: column; gap: 12px"><div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #E1D7C8; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 13px">Formal shirts</div><span style="font-size: 14px; letter-spacing: 0.06em">Formal shirts</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px"><img src="/_blob/9fd5c45d36743d503d566d0ddae1f420" alt="Red satin midi dress" style="width: 100%; aspect-ratio: 3 / 4; background: #E9E1D5; font-size: 13px; display: block; object-fit: cover; object-position: center top"><span style="font-size: 14px; letter-spacing: 0.06em">Dresses</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px"><img src="/_blob/e0adba3793654f44c23a264e682013db" alt="Chocolate formal co-ord set" style="width: 100%; aspect-ratio: 3 / 4; background: #E1D7C8; font-size: 13px; display: block; object-fit: cover; object-position: center top"><span style="font-size: 14px; letter-spacing: 0.06em">Co-ord sets</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px"><img src="/_blob/d2b96346ae8eddb788b7829c78a0e75c" alt="Light brown vest coat" style="width: 100%; aspect-ratio: 3 / 4; background: #E9E1D5; font-size: 13px; display: block; object-fit: cover; object-position: center top"><span style="font-size: 14px; letter-spacing: 0.06em">Vest coats</span></a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px"><img src="/_blob/31dc2a36c9b11695d02d329ab8999ccf" alt="Emerald French-cuff shirt" style="width: 100%; aspect-ratio: 3 / 4; background: #E1D7C8; font-size: 13px; display: block; object-fit: cover; object-position: center top"><span style="font-size: 14px; letter-spacing: 0.06em">Formal shirts</span></a>
 </div>
 </section>
 
@@ -60,7 +60,7 @@ a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
 <a href="#" style="display: flex; flex-direction: column; gap: 10px">
-<div style="width: 100%; aspect-ratio: 3 / 4; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; color: #7A6A5C; font-size: 13px">Product photo</div>
+<img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; aspect-ratio: 3 / 4; display: block; object-fit: cover; object-position: center top; background: #E4DACB">
 <span style="font-size: 14px; line-height: 1.4">{{p.name}}</span>
 <span style="font-size: 14px; color: #5A4D44">₹[PRICE]</span>
 </a>
@@ -70,7 +70,7 @@ a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
 
 <section style="margin-top: 112px; background: #EDE6DB">
 <div style="max-width: 1360px; margin: 0 auto; padding: 88px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 56px; align-items: center">
-<div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #DCD0BF; display: flex; align-items: center; justify-content: center; color: #6E5F52; font-size: 14px">Ankit in the studio, at the cutting table</div>
+<img src="/_blob/dbae9a57900a76a34eed2d6dabe2fca2" alt="Two Avievie looks in a sunlit stone studio" style="width: 100%; aspect-ratio: 1 / 1; background: #DCD0BF; font-size: 14px; display: block; object-fit: cover; object-position: center center">
 <div style="display: flex; flex-direction: column; gap: 22px">
 <p style="margin: 0; font-size: 12px; letter-spacing: 0.2em; color: #8A6A3F">OUR STORY</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 52px; line-height: 1.08">It started with old curtains and a sewing machine at home.</h2>
@@ -103,8 +103,8 @@ a{color:#2B211C;text-decoration:none}a:hover{color:#8A6A3F}
 class Component extends DCLogic {
 renderVals() {
 const tints = ['#E9E1D5', '#E1D7C8', '#E9E1D5', '#E1D7C8'];
-const names = ['Black & Gold Woollen Co-ord Set', 'Grey Midi Woollen Dress', 'Light Brown Vest Coat with Trouser', 'Emerald Green French-Cuff Shirt'];
-return { products: names.map((name, i) => ({ name, tint: tints[i] })) };
+const items = [['Black & Gold Woollen Co-ord Set', '/_blob/ae26a997c0a69fe6b6e62fe59877d1f5'], ['Grey Midi Woollen Dress', '/_blob/762ad711781f8dce7cacd9dba70b1059'], ['Chocolate Blazer Pleated Dress', '/_blob/cb109fd5952164d5e64de4123aaa86e8'], ['Midnight Blue French-Cuff Shirt', '/_blob/b2a5159d80bd32e1bafbda593a0cf89e']];
+return { products: items.map(([name, img], i) => ({ name, img, tint: tints[i] })) };
 }
 }
 </script>

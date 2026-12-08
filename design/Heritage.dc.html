@@ -38,8 +38,8 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end">
-<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 5; border-radius: 400px 400px 0 0; background: #DCCDB4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; color: #5E5443; font-size: 13px">Women's look, arch crop</div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; border-radius: 400px 400px 0 0; background: #CFBFA4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; color: #5E5443; font-size: 13px">Men's shirt look, arch crop</div>
+<img src="/_blob/be7e158df1b336a087d1d9cdc9c26e56" alt="Blush embroidered lehenga choli" style="width: 100%; aspect-ratio: 3 / 5; border-radius: 400px 400px 0 0; background: #DCCDB4; font-size: 13px; display: block; object-fit: cover; object-position: center top">
+<img src="/_blob/b91cc5b2420cd52f84991440dc1d0f46" alt="White shirt with maroon contrast" style="width: 100%; aspect-ratio: 3 / 4; border-radius: 400px 400px 0 0; background: #CFBFA4; font-size: 13px; display: block; object-fit: cover; object-position: center top">
 </div>
 </section>
 
@@ -57,7 +57,7 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
 <a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FBF6EE; padding: 12px 12px 18px; border-radius: 6px">
-<div style="width: 100%; aspect-ratio: 4 / 5; background: {{p.tint}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #5E5443; font-size: 13px">Product photo</div>
+<img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; object-position: center top; background: #E4DACB">
 <span style="font-size: 15px; line-height: 1.4; padding: 0 4px">{{p.name}}</span>
 <span style="font-size: 15px; color: #9A4E2C; padding: 0 4px"><span style="font-family: Inter, system-ui, sans-serif">₹</span>[PRICE]</span>
 </a>
@@ -72,7 +72,7 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A4A40">As a boy, Ankit turned old curtains into capes. Years of rejections later, friends and strangers kept asking where his clothes came from. Avievie is his answer.</p>
 <a href="#" style="font-size: 14px; color: #9A4E2C; border-bottom: 1px solid #9A4E2C; padding-bottom: 2px; align-self: flex-start">Read our story</a>
 </div>
-<div data-picture-slot style="width: 100%; aspect-ratio: 5 / 4; border-radius: 6px; background: #D6C7AC; display: flex; align-items: center; justify-content: center; color: #5E5443; font-size: 14px">Portrait: Ankit with fabric swatches</div>
+<img src="/_blob/dbae9a57900a76a34eed2d6dabe2fca2" alt="Two Avievie looks in a sunlit stone studio" style="width: 100%; aspect-ratio: 5 / 4; border-radius: 6px; background: #D6C7AC; font-size: 14px; display: block; object-fit: cover; object-position: center center">
 </section>
 
 <section style="max-width: 1360px; margin: 0 auto; padding: 112px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
@@ -98,8 +98,8 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
 class Component extends DCLogic {
 renderVals() {
-const names = ['Deep Chocolate Blazer Skirt Dress', 'Golden Woollen Midi Skirt', 'Emerald Shirt with White Collar', 'Khaki Lapel Collar Top'];
-return { products: names.map((name, i) => ({ name, tint: i % 2 ? '#DCCDB4' : '#E5D8C3' })) };
+const items = [['Chocolate Blazer Pleated Dress', '/_blob/cb109fd5952164d5e64de4123aaa86e8'], ['Light Brown Vest Coat', '/_blob/d2b96346ae8eddb788b7829c78a0e75c'], ['Emerald Shirt with White Collar', '/_blob/31dc2a36c9b11695d02d329ab8999ccf'], ['Chocolate Formal Co-ord Set', '/_blob/e0adba3793654f44c23a264e682013db']];
+return { products: items.map(([name, img], i) => ({ name, img, tint: i % 2 ? '#DCCDB4' : '#E5D8C3' })) };
 }
 }
 </script>

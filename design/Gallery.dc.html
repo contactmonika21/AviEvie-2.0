@@ -26,13 +26,13 @@ a{color:#111111;text-decoration:none}a:hover{color:#555555}
 </header>
 
 <section style="position: relative; min-height: 760px; display: flex; align-items: flex-end">
-<div data-picture-slot style="position: absolute; inset: 0; background: #D9D6D1; display: flex; align-items: center; justify-content: center; color: #6B6862; font-size: 14px">Full-bleed campaign photo: two looks, plain wall, soft daylight</div>
-<div style="position: relative; padding: 56px 32px; display: flex; flex-direction: column; gap: 18px; max-width: 640px">
-<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 88px; line-height: 0.98">The Winter Edit</h1>
+<img src="/_blob/dbae9a57900a76a34eed2d6dabe2fca2" alt="Two Avievie looks in a sunlit stone studio" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #D9D6D1; font-size: 14px; display: block; object-fit: cover; object-position: center center">
+<div style="position: relative; margin: 0 0 40px 32px; padding: 36px 40px; background: rgba(255, 255, 255, 0.9); display: flex; flex-direction: column; gap: 18px; max-width: 560px">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 76px; line-height: 0.98">The Winter Edit</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.55">Wool, satin and sharp tailoring. Made in small runs in India.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
 <a href="#" style="background: #111111; color: #FFFFFF; padding: 15px 28px; font-size: 14px">Shop women</a>
-<a href="#" style="background: #FFFFFF; color: #111111; padding: 15px 28px; font-size: 14px">Shop men</a>
+<a href="#" style="border: 1px solid #111111; color: #111111; padding: 14px 27px; font-size: 14px">Shop men</a>
 </div>
 </div>
 </section>
@@ -45,7 +45,7 @@ a{color:#111111;text-decoration:none}a:hover{color:#555555}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 4px">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="8">
 <a href="#" style="display: flex; flex-direction: column; gap: 6px">
-<div style="width: 100%; aspect-ratio: 2 / 3; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; color: #6B6862; font-size: 13px; margin-bottom: 8px">Product photo</div>
+<img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; aspect-ratio: 2 / 3; display: block; object-fit: cover; object-position: center top; background: #E4DACB">
 <span style="font-size: 14px; padding: 0 8px">{{p.name}}</span>
 <span style="font-size: 14px; color: #6B6B6B; padding: 0 8px">₹[PRICE]</span>
 </a>
@@ -55,11 +55,11 @@ a{color:#111111;text-decoration:none}a:hover{color:#555555}
 
 <section style="padding: 96px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 4px">
 <a href="#" style="position: relative; display: block; aspect-ratio: 4 / 5">
-<div data-picture-slot style="position: absolute; inset: 0; background: #E3E0DB; display: flex; align-items: center; justify-content: center; color: #6B6862; font-size: 14px">Women: dress, full length</div>
+<img src="/_blob/762ad711781f8dce7cacd9dba70b1059" alt="Grey woollen midi dress" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #E3E0DB; font-size: 14px; display: block; object-fit: cover; object-position: center top">
 <span style="position: absolute; left: 24px; bottom: 24px; font-family: 'Instrument Serif', serif; font-size: 44px">Women</span>
 </a>
 <a href="#" style="position: relative; display: block; aspect-ratio: 4 / 5">
-<div data-picture-slot style="position: absolute; inset: 0; background: #D4D1CB; display: flex; align-items: center; justify-content: center; color: #6B6862; font-size: 14px">Men: shirt detail, French cuff</div>
+<img src="/_blob/3f7edd97f71e566ea043ffb2d426ae05" alt="Chocolate brown formal shirt" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #D4D1CB; font-size: 14px; display: block; object-fit: cover; object-position: center top">
 <span style="position: absolute; left: 24px; bottom: 24px; font-family: 'Instrument Serif', serif; font-size: 44px">Men</span>
 </a>
 </section>
@@ -89,8 +89,8 @@ a{color:#111111;text-decoration:none}a:hover{color:#555555}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
 class Component extends DCLogic {
 renderVals() {
-const names = ['Red Satin Dress', 'Off-White Woollen Co-ord Set', 'Black Mini Full-Sleeve Dress', 'Black Lapel Collar Top', 'Midnight Blue French-Cuff Shirt', 'Purple Formal Shirt', 'Black Vest Coat', 'Chocolate Brown Slim Shirt'];
-return { products: names.map((name, i) => ({ name, tint: i % 2 ? '#E8E6E2' : '#EFEDEA' })) };
+const items = [['Red Satin Midi Dress', '/_blob/9fd5c45d36743d503d566d0ddae1f420'], ['Off-White Woollen Co-ord Set', '/_blob/34841e5fc66ddc41abcd0863e3bf33de'], ['Black Mini Full-Sleeve Dress', '/_blob/4cbff0059dcd3e4d9a6ec0d3ae2d0a68'], ['Khaki Lapel Collar Top', '/_blob/3280efa3570559814b32193f9f5c1ba6'], ['Midnight Blue French-Cuff Shirt', '/_blob/b2a5159d80bd32e1bafbda593a0cf89e'], ['White Shirt, Maroon Contrast', '/_blob/b91cc5b2420cd52f84991440dc1d0f46'], ['Black French-Cuff Shirt', '/_blob/c244df1954751f552bdc6fc177b8ddcb'], ['Black & Gold Woollen Co-ord Set', '/_blob/ae26a997c0a69fe6b6e62fe59877d1f5']];
+return { products: items.map(([name, img], i) => ({ name, img, tint: i % 2 ? '#E8E6E2' : '#EFEDEA' })) };
 }
 }
 </script>
