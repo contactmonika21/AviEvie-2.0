@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avievie home, Heritage Modern direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3EBDD}
+a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1F2A24; background: #F3EBDD; min-height: 100vh">
+
+<header style="background: #1F3B2D; color: #F3EBDD">
+<div style="max-width: 1360px; margin: 0 auto; padding: 20px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" style="color: #F3EBDD; font-family: Fraunces, serif; font-size: 30px; letter-spacing: 0.08em">Avievie</a>
+<nav aria-label="Main" style="display: flex; gap: 28px; font-size: 14px; flex-wrap: wrap">
+<a href="#" style="color: #F3EBDD">Women</a><a href="#" style="color: #F3EBDD">Men</a><a href="#" style="color: #F3EBDD">Ethnic</a><a href="#" style="color: #F3EBDD">Journal</a><a href="#" style="color: #F3EBDD">Our story</a>
+</nav>
+<div style="display: flex; gap: 20px; font-size: 14px"><a href="#" style="color: #F3EBDD">Search</a><a href="#" style="color: #F3EBDD">Bag (0)</a></div>
+</div>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 64px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 26px; padding-bottom: 32px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.16em; color: #9A4E2C">MADE IN INDIA · DESIGNED FOR THE WORLD</p>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 80px; line-height: 1.02; color: #1F3B2D">Quiet craft,<br><em>modern lines.</em></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; max-width: 480px; color: #4A4A40">Dresses, co-ords and tailoring with an Indian hand: honest fabrics, careful finishing, made in small runs.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<a href="#" style="background: #1F3B2D; color: #F3EBDD; padding: 16px 28px; border-radius: 999px; font-size: 14px">Explore the collection</a>
+<a href="#" style="border: 1px solid #1F3B2D; padding: 15px 28px; border-radius: 999px; font-size: 14px">Meet the maker</a>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end">
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 5; border-radius: 400px 400px 0 0; background: #DCCDB4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; color: #5E5443; font-size: 13px">Women's look, arch crop</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; border-radius: 400px 400px 0 0; background: #CFBFA4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; color: #5E5443; font-size: 13px">Men's shirt look, arch crop</div>
+</div>
+</section>
+
+<section style="background: #1F3B2D; color: #F3EBDD; margin-top: 0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px">
+<span>Cash on delivery</span><span>Free shipping over ₹[AMOUNT]</span><span>[N]-day easy returns</span><span>Chat with us on WhatsApp</span>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 96px 40px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 46px; color: #1F3B2D">This season's pieces</h2>
+<a href="#" style="font-size: 14px; color: #9A4E2C; border-bottom: 1px solid #9A4E2C; padding-bottom: 2px">Shop all</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FBF6EE; padding: 12px 12px 18px; border-radius: 6px">
+<div style="width: 100%; aspect-ratio: 4 / 5; background: {{p.tint}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #5E5443; font-size: 13px">Product photo</div>
+<span style="font-size: 15px; line-height: 1.4; padding: 0 4px">{{p.name}}</span>
+<span style="font-size: 15px; color: #9A4E2C; padding: 0 4px">₹[PRICE]</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 112px 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 64px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.16em; color: #9A4E2C">THE MAKER</p>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-size: 50px; line-height: 1.1; color: #1F3B2D">From fabric scraps at home to a label of his own.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A4A40">As a boy, Ankit turned old curtains into capes. Years of rejections later, friends and strangers kept asking where his clothes came from. Avievie is his answer.</p>
+<a href="#" style="font-size: 14px; color: #9A4E2C; border-bottom: 1px solid #9A4E2C; padding-bottom: 2px; align-self: flex-start">Read our story</a>
+</div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 5 / 4; border-radius: 6px; background: #D6C7AC; display: flex; align-items: center; justify-content: center; color: #5E5443; font-size: 14px">Portrait: Ankit with fabric swatches</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 112px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+<div style="border-top: 1px solid #1F3B2D; padding-top: 22px"><p style="margin: 0 0 10px; font-family: Fraunces, serif; font-size: 26px; color: #1F3B2D">The fabric</p><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4A40">Wool blends, satin and cotton twill, each named on the product page.</p></div>
+<div style="border-top: 1px solid #1F3B2D; padding-top: 22px"><p style="margin: 0 0 10px; font-family: Fraunces, serif; font-size: 26px; color: #1F3B2D">The finish</p><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4A40">French cuffs, contrast collars and pleats, sewn and checked by hand.</p></div>
+<div style="border-top: 1px solid #1F3B2D; padding-top: 22px"><p style="margin: 0 0 10px; font-family: Fraunces, serif; font-size: 26px; color: #1F3B2D">The fit</p><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4A40">A size guide with real measurements and the model's size on every look.</p></div>
+</section>
+
+<footer style="background: #1F3B2D; color: #F3EBDD">
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px 40px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Fraunces, serif; font-size: 28px">Avievie</span>
+<label for="news-c" style="line-height: 1.6">Letters from the studio, once a month.</label>
+<div style="display: flex; background: #F3EBDD; border-radius: 999px; padding: 4px"><input id="news-c" type="email" placeholder="Your email" style="flex: 1; border: 0; background: transparent; padding: 10px 14px; font: inherit; color: #1F2A24; min-width: 0"><button style="border: 0; background: #1F3B2D; color: #F3EBDD; border-radius: 999px; font: inherit; padding: 0 18px; cursor: pointer">Join</button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-weight: 500">Help</strong><a href="#" style="color: #F3EBDD">Shipping</a><a href="#" style="color: #F3EBDD">Returns</a><a href="#" style="color: #F3EBDD">Size guide</a><a href="#" style="color: #F3EBDD">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-weight: 500">Avievie</strong><a href="#" style="color: #F3EBDD">Our story</a><a href="#" style="color: #F3EBDD">Journal</a><a href="#" style="color: #F3EBDD">Instagram</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong style="font-weight: 500">Legal</strong><a href="#" style="color: #F3EBDD">Terms</a><a href="#" style="color: #F3EBDD">Privacy</a><span>GSTIN [NUMBER]</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+const names = ['Deep Chocolate Blazer Skirt Dress', 'Golden Woollen Midi Skirt', 'Emerald Shirt with White Collar', 'Khaki Lapel Collar Top'];
+return { products: names.map((name, i) => ({ name, tint: i % 2 ? '#DCCDB4' : '#E5D8C3' })) };
+}
+}
+</script>
+</body>
+</html>
