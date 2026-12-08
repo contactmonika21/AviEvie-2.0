@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Avievie · V · Contact Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECEAE6;color:#1a1a1a;font-family:'Space Mono',monospace;font-size:12px}
+.s{font-family:'Instrument Serif',serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 56px}
+nav span{margin-left:24px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.head{display:grid;grid-template-columns:1.4fr 1fr;padding:30px 56px 40px;align-items:end;gap:40px}
+.head h1{font-size:104px;line-height:.92;font-weight:400}
+.head p{line-height:1.8;color:#555}
+.sheet{background:#131211;margin:0 56px;padding:34px 34px 20px;position:relative}
+.strip{display:flex;gap:10px;padding:22px 0;position:relative;margin-bottom:18px}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 10px,#3b3733 10px 22px)}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.fr{flex:1;position:relative}
+.fr img{width:100%;height:300px;object-fit:cover;object-position:top;display:block}
+.fr .num{position:absolute;bottom:-20px;left:0;color:#E08A2E;font-size:10px;letter-spacing:.1em}
+.circle{position:absolute;inset:-12px;border:3px solid #D23A2C;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;transform:rotate(-3deg)}
+.x{position:absolute;inset:0;background:linear-gradient(45deg,transparent 49%,rgba(210,58,44,.8) 49.5%,rgba(210,58,44,.8) 50.5%,transparent 51%)}
+.pen{position:absolute;color:#D23A2C;font-family:'Instrument Serif',serif;font-style:italic;font-size:28px}
+.loupe{position:absolute;right:-24px;top:120px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:10px solid #2a2724;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.loupe img{width:600px;margin:-60px 0 0 -150px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:60px 56px}
+.pick img{width:100%;height:460px;object-fit:cover;object-position:top;display:block}
+.pick .t{display:flex;justify-content:space-between;margin-top:12px}
+.pick .t b{font-family:'Instrument Serif',serif;font-weight:400;font-size:26px}
+footer{padding:26px 56px;display:flex;justify-content:space-between;color:#777;border-top:1px solid #ccc}
+</style></head><body>
+<nav><img src="../../brand/avievie-logo.svg" style="height:70px"><div><span>Women</span><span>Men</span><span>The shoot</span><span>Bag (0)</span></div></nav>
+<section class="head"><h1 class="s">Straight from<br><em>the shoot.</em></h1><p>Concept V. The new collection is introduced as a photographer's contact sheet. The circled frames are the edit; click any frame to see it larger and shop it. Honest, behind-the-scenes, and never staged twice.</p></section>
+<section class="sheet">
+ <div class="strip">
+  <div class="fr"><img src="../../assets/photos/w-off-white-woollen-co-ord-set.jpg"><span class="num">AV 01 ▸</span></div>
+  <div class="fr"><img src="../../assets/photos/w-khaki-lapel-collar-top.jpg"><span class="num">AV 02</span><div class="x"></div></div>
+  <div class="fr"><img src="../../assets/photos/w-red-satin-midi-dress.jpg"><span class="num">AV 03</span><div class="circle"></div></div>
+  <div class="fr"><img src="../../assets/photos/m-midnight-blue-french-cuff-shirt.jpg"><span class="num">AV 04</span></div>
+  <div class="fr"><img src="../../assets/photos/w-grey-woollen-midi-dress.jpg"><span class="num">AV 05</span></div>
+  <div class="fr"><img src="../../assets/photos/m-chocolate-brown-formal-shirt.jpg"><span class="num">AV 06</span></div>
+ </div>
+ <div class="strip">
+  <div class="fr"><img src="../../assets/photos/w-black-gold-woollen-co-ord-set.jpg"><span class="num">AV 07</span></div>
+  <div class="fr"><img src="../../assets/photos/m-emerald-french-cuff-shirt.jpg"><span class="num">AV 08</span><div class="circle" style="transform:rotate(4deg)"></div></div>
+  <div class="fr"><img src="../../assets/photos/w-light-brown-vest-coat.jpg"><span class="num">AV 09</span></div>
+  <div class="fr"><img src="../../assets/photos/m-white-maroon-contrast-shirt.jpg"><span class="num">AV 10</span><div class="x"></div></div>
+  <div class="fr"><img src="../../assets/photos/w-blush-embroidered-lehenga-choli.jpg"><span class="num">AV 11</span><div class="circle" style="transform:rotate(-6deg)"></div></div>
+  <div class="fr"><img src="../../assets/photos/w-black-full-sleeve-mini-dress.jpg"><span class="num">AV 12</span></div>
+ </div>
+ <span class="pen" style="left:420px;top:-6px">the one ✓</span>
+ <span class="pen" style="left:1010px;top:690px">festive cover?</span>
+ <div class="loupe"><img src="../../assets/photos/w-blush-embroidered-lehenga-choli.jpg"></div>
+</section>
+<section class="picks">
+ <div class="pick"><img src="../../assets/photos/w-red-satin-midi-dress.jpg"><div class="t"><b>Crimson Satin Midi</b><span>AV 03 · ₹ [PRICE]</span></div></div>
+ <div class="pick"><img src="../../assets/photos/m-emerald-french-cuff-shirt.jpg"><div class="t"><b>Emerald French Cuff</b><span>AV 08 · ₹ [PRICE]</span></div></div>
+ <div class="pick"><img src="../../assets/photos/w-blush-embroidered-lehenga-choli.jpg"><div class="t"><b>Blush Lehenga</b><span>AV 11 · ₹ [PRICE]</span></div></div>
+</section>
+<footer><span>AVIEVIE · CONCEPT V</span><span>Motion: grease-pencil circles draw on as you scroll; a loupe follows the cursor over the film</span></footer>
+</body></html>

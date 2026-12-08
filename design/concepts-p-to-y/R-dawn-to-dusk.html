@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Avievie · R · Dawn to Dusk</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;color:#2a2622;background:linear-gradient(180deg,#F6EEE3 0%,#F3E3CF 22%,#EBD3BC 42%,#C99A7E 58%,#4B3A45 76%,#1C1B2A 90%,#14131d 100%)}
+.f{font-family:Fraunces,serif;font-weight:300}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 64px}
+nav span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-left:26px}
+.intro{text-align:center;padding:60px 0 70px}
+.intro h1{font-size:88px;line-height:1}
+.intro p{max-width:560px;margin:22px auto 0;line-height:1.7;color:#5f554b}
+.sun{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#f7d9a8,#efc38a);margin:0 auto 30px;box-shadow:0 0 80px #f3cf9c}
+.hour{display:grid;grid-template-columns:200px 1fr;padding:0 64px 110px;position:relative}
+.time{position:sticky;top:30px;align-self:start}
+.time .t{font-size:64px;line-height:1}
+.time .l{font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;opacity:.75}
+.rail{position:absolute;left:64px;top:96px;bottom:0;width:1px;background:currentColor;opacity:.25}
+.row{display:grid;gap:24px}
+.card img{width:100%;object-fit:cover;object-position:top;display:block;border-radius:2px}
+.card .n{display:flex;justify-content:space-between;font-size:13px;margin-top:12px}
+.card .n b{font-weight:500}
+h3{font-size:38px;margin-bottom:24px}
+.dark{color:#EDE6DA}
+.dark .card .n{color:#d8cfc2}
+footer{color:#8f88a0;font-size:12px;padding:30px 64px;display:flex;justify-content:space-between}
+.pill{display:inline-block;border:1px solid currentColor;border-radius:40px;padding:12px 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:30px}
+</style></head><body>
+<nav><img src="../../brand/avievie-logo.svg" style="height:74px"><div><span>Shop by hour</span><span>Women</span><span>Men</span><span>Bag (0)</span></div></nav>
+<section class="intro">
+ <div class="sun"></div>
+ <h1 class="f">A day in <em>Avievie</em></h1>
+ <p>Concept R. The page is one day long. Scroll from morning light to evening, and the wardrobe changes with the hour: boardroom, lunch, gallery opening, celebration.</p>
+ <div class="pill">What time are you dressing for?</div>
+</section>
+<section class="hour"><div class="rail"></div>
+ <div class="time"><div class="t f">09:00</div><div class="l">The boardroom</div></div>
+ <div><h3 class="f">Sharp, but soft at the edges</h3>
+  <div class="row" style="grid-template-columns:1.3fr 1fr 1fr">
+   <div class="card"><img src="../../assets/photos/w-off-white-woollen-co-ord-set.jpg" style="height:560px"><div class="n"><b>Off-White Woollen Co-ord</b><span>₹ [PRICE]</span></div></div>
+   <div class="card" style="margin-top:80px"><img src="../../assets/photos/m-midnight-blue-french-cuff-shirt.jpg" style="height:440px"><div class="n"><b>Midnight French Cuff</b><span>₹ [PRICE]</span></div></div>
+   <div class="card" style="margin-top:20px"><img src="../../assets/photos/w-khaki-lapel-collar-top.jpg" style="height:440px"><div class="n"><b>Khaki Lapel Top</b><span>₹ [PRICE]</span></div></div>
+  </div></div>
+</section>
+<section class="hour"><div class="rail"></div>
+ <div class="time"><div class="t f">13:00</div><div class="l">Lunch, long</div></div>
+ <div><h3 class="f">Pleats that move when you do</h3>
+  <div class="row" style="grid-template-columns:1fr 1.3fr">
+   <div class="card" style="margin-top:60px"><img src="../../assets/photos/m-white-maroon-contrast-shirt.jpg" style="height:460px"><div class="n"><b>White &amp; Maroon Shirt</b><span>₹ [PRICE]</span></div></div>
+   <div class="card"><img src="../../assets/photos/w-chocolate-blazer-pleated-dress.jpg" style="height:580px"><div class="n"><b>Chocolate Blazer Pleated Dress</b><span>₹ [PRICE]</span></div></div>
+  </div></div>
+</section>
+<section class="hour dark"><div class="rail"></div>
+ <div class="time"><div class="t f">18:30</div><div class="l">Gallery opening</div></div>
+ <div><h3 class="f">Deeper colour as the light drops</h3>
+  <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+   <div class="card"><img src="../../assets/photos/w-chocolate-formal-co-ord-set.jpg" style="height:480px"><div class="n"><b>Chocolate Co-ord</b><span>₹ [PRICE]</span></div></div>
+   <div class="card" style="margin-top:70px"><img src="../../assets/photos/m-emerald-french-cuff-shirt.jpg" style="height:480px"><div class="n"><b>Emerald French Cuff</b><span>₹ [PRICE]</span></div></div>
+   <div class="card"><img src="../../assets/photos/w-black-gold-woollen-co-ord-set.jpg" style="height:480px"><div class="n"><b>Black &amp; Gold Co-ord</b><span>₹ [PRICE]</span></div></div>
+  </div></div>
+</section>
+<section class="hour dark"><div class="rail"></div>
+ <div class="time"><div class="t f">21:00</div><div class="l">The celebration</div></div>
+ <div><h3 class="f"><em>And then, the night.</em></h3>
+  <div class="row" style="grid-template-columns:1.2fr 1fr 1fr">
+   <div class="card"><img src="../../assets/photos/w-blush-embroidered-lehenga-choli.jpg" style="height:560px"><div class="n"><b>Blush Embroidered Lehenga</b><span>₹ [PRICE]</span></div></div>
+   <div class="card" style="margin-top:90px"><img src="../../assets/photos/w-red-satin-midi-dress.jpg" style="height:470px"><div class="n"><b>Crimson Satin Midi</b><span>₹ [PRICE]</span></div></div>
+   <div class="card" style="margin-top:30px"><img src="../../assets/photos/m-black-french-cuff-shirt.jpg" style="height:470px"><div class="n"><b>Jet Black French Cuff</b><span>₹ [PRICE]</span></div></div>
+  </div></div>
+</section>
+<footer><span>Avievie · Concept R</span><span>Motion: background colour follows scroll like a sunset; clock ticks between sections</span></footer>
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Avievie · S · Colour Field</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,sans-serif;background:#F4F1EC;color:#222}
+.i{font-family:Italiana,serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 56px;background:#F4F1EC}
+nav span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-left:26px;font-weight:400}
+.bar{display:flex;height:64px}
+.bar div{flex:1;display:flex;align-items:flex-end;padding:10px 14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.head{padding:70px 56px 60px;display:flex;justify-content:space-between;align-items:end}
+.head h1{font-size:110px;line-height:.95;font-weight:400}
+.head p{max-width:380px;line-height:1.7;color:#5d5953;font-weight:300}
+.field{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;height:720px}
+.field .c{padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.field .c h2{font-size:150px;line-height:.9;font-weight:400}
+.field .c .meta{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.field .ph{display:grid;gap:0;grid-template-rows:100%;height:100%;overflow:hidden;min-height:0}
+.field .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hex{font-size:13px;opacity:.8;margin-top:10px;font-weight:300}
+.shop{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:4px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:18px}
+footer{padding:36px 56px;font-size:12px;display:flex;justify-content:space-between;color:#6a655d}
+</style></head><body>
+<nav><img src="../../brand/avievie-logo.svg" style="height:72px"><div><span>Shop by colour</span><span>Women</span><span>Men</span><span>Bag (0)</span></div></nav>
+<div class="bar">
+ <div style="background:#ECE5D6">Ivory</div><div style="background:#C8A27C">Camel</div><div style="background:#4A2C20;color:#eee">Chocolate</div><div style="background:#8E1B22;color:#eee">Crimson</div><div style="background:#1F5139;color:#eee">Emerald</div><div style="background:#1D2745;color:#eee">Midnight</div><div style="background:#151515;color:#eee">Noir</div><div style="background:#E7C8C0">Blush</div>
+</div>
+<section class="head"><h1 class="i">Dress in<br>one colour.</h1><p>Concept S. The store is organised by colour, not category. Each colour gets a full field, a name and the pieces cut in it, so men's and women's wear sit together when they share a shade.</p></section>
+<section class="field" style="background:#8E1B22;color:#F4E9E4">
+ <div class="c"><div class="meta">Field 01 · 2 pieces</div><div><h2 class="i">Crimson</h2><div class="hex">For evenings that start late.</div><div class="shop">Shop crimson</div></div></div>
+ <div class="ph" style="grid-template-columns:1fr 1fr"><img src="../../assets/photos/w-red-satin-midi-dress.jpg"><img src="../../assets/photos/m-white-maroon-contrast-shirt.jpg"></div>
+</section>
+<section class="field" style="background:#4A2C20;color:#F0E4D6">
+ <div class="ph" style="grid-template-columns:1fr 1fr 1fr"><img src="../../assets/photos/w-chocolate-formal-co-ord-set.jpg"><img src="../../assets/photos/w-chocolate-blazer-pleated-dress.jpg"><img src="../../assets/photos/m-chocolate-brown-formal-shirt.jpg"></div>
+ <div class="c"><div class="meta">Field 02 · 3 pieces</div><div><h2 class="i">Chocolate</h2><div class="hex">The house colour. Warm, deep, easy to wear all day.</div><div class="shop">Shop chocolate</div></div></div>
+</section>
+<section class="field" style="background:#1F5139;color:#E6EFE8;height:620px">
+ <div class="c"><div class="meta">Field 03 · 1 piece</div><div><h2 class="i">Emerald</h2><div class="hex">A shirt that walks into the room first.</div><div class="shop">Shop emerald</div></div></div>
+ <div class="ph"><img src="../../assets/photos/m-emerald-french-cuff-shirt.jpg"></div>
+</section>
+<section class="field" style="background:#ECE5D6;color:#2a2622;height:620px">
+ <div class="ph" style="grid-template-columns:1fr 1fr"><img src="../../assets/photos/w-off-white-woollen-co-ord-set.jpg"><img src="../../assets/photos/w-light-brown-vest-coat.jpg"></div>
+ <div class="c"><div class="meta">Field 04 · 2 pieces</div><div><h2 class="i" style="font-size:110px">Ivory &amp; Camel</h2><div class="hex">Light colours for long days.</div><div class="shop">Shop ivory</div></div></div>
+</section>
+<footer><span>Avievie · Concept S</span><span>Motion: page background crossfades into each colour as you scroll; colour bar is sticky</span></footer>
+</body></html>

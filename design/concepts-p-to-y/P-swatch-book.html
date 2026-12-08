@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Avievie · P · The Swatch Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EFE9DF;color:#2B2724;font-family:Karla,sans-serif;font-size:15px}
+.serif{font-family:'Cormorant Garamond',serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 64px;border-bottom:1px solid #d9cfbf}
+nav a{color:inherit;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-right:28px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;padding:72px 64px 40px;align-items:center}
+.hero h1{font-size:76px;line-height:1;font-weight:400}
+.hero h1 em{color:#7A4B33}
+.hero p{max-width:440px;margin-top:24px;line-height:1.7;color:#5b534c}
+.book{position:relative;height:560px}
+.page{position:absolute;width:300px;height:420px;background:#F7F3EC;box-shadow:0 18px 40px rgba(60,40,20,.15);padding:16px}
+.page img{width:100%;height:300px;object-fit:cover;object-position:top}
+.page .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:12px;display:flex;justify-content:space-between}
+.pinked{position:absolute;bottom:-14px;left:0;right:0;height:14px;background:linear-gradient(135deg,#F7F3EC 50%,transparent 50%) 0 0/14px 14px,linear-gradient(225deg,#F7F3EC 50%,transparent 50%) 0 0/14px 14px}
+.sec{padding:60px 64px}
+.sec h2{font-size:44px;font-weight:400}
+.k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7A4B33}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:36px}
+.sw{background:#F7F3EC;padding:10px 10px 18px;position:relative;box-shadow:0 6px 18px rgba(60,40,20,.08)}
+.sw .cloth{height:150px;position:relative;overflow:hidden}
+.sw .cloth::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 2px,transparent 2px 5px)}
+.sw .zig{height:10px;background:linear-gradient(135deg,transparent 50%,#EFE9DF 50%) 0 0/10px 10px,linear-gradient(225deg,transparent 50%,#EFE9DF 50%) 0 0/10px 10px;margin-top:-10px;position:relative}
+.sw .n{font-size:22px;margin-top:12px}
+.sw .m{font-size:11px;color:#7d746b;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.sw .tag{position:absolute;top:-8px;right:14px;width:16px;height:34px;background:#b89a6a;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.open{display:grid;grid-template-columns:420px 1fr;gap:56px;margin-top:40px;background:#F7F3EC;padding:40px;box-shadow:0 18px 50px rgba(60,40,20,.1)}
+.open img{width:100%;height:520px;object-fit:cover;object-position:top}
+.open .chip{display:inline-block;width:56px;height:56px;margin-right:10px;border:4px solid #fff;box-shadow:0 0 0 1px #d9cfbf}
+.btn{display:inline-block;background:#2B2724;color:#EFE9DF;padding:15px 30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:28px}
+.sizes span{display:inline-block;border:1px solid #cbbfae;padding:9px 14px;margin:0 6px 6px 0;font-size:12px}
+footer{padding:40px 64px;border-top:1px solid #d9cfbf;display:flex;justify-content:space-between;font-size:12px;color:#7d746b;margin-top:40px}
+.stitch{border-top:1.5px dashed #b89a6a;margin:0 64px}
+</style></head><body>
+<nav><div><a>Women</a><a>Men</a><a>Occasions</a></div><img src="../../brand/avievie-logo.svg" style="height:78px"><div><a>Search</a><a>Bag (0)</a></div></nav>
+<section class="hero">
+ <div><div class="k">Concept P · The Swatch Book</div>
+  <h1 class="serif">Choose the cloth.<br><em>Then the cut.</em></h1>
+  <p>The homepage opens like a tailor's swatch book. Every garment is introduced by the fabric and colour it is made from, so shopping starts with touch, the way it does in a real atelier.</p>
+  <a class="btn">Open the swatch book</a></div>
+ <div class="book">
+  <div class="page" style="left:0;top:60px;transform:rotate(-6deg)"><img src="../../assets/photos/w-off-white-woollen-co-ord-set.jpg"><div class="lbl"><span>Off-white woollen</span><span>No. 03</span></div><div class="pinked"></div></div>
+  <div class="page" style="left:170px;top:20px;transform:rotate(1deg)"><img src="../../assets/photos/m-emerald-french-cuff-shirt.jpg"><div class="lbl"><span>Emerald shirting</span><span>No. 07</span></div><div class="pinked"></div></div>
+  <div class="page" style="left:340px;top:70px;transform:rotate(7deg)"><img src="../../assets/photos/w-red-satin-midi-dress.jpg"><div class="lbl"><span>Crimson satin</span><span>No. 11</span></div><div class="pinked"></div></div>
+ </div>
+</section>
+<div class="stitch"></div>
+<section class="sec">
+ <div class="k">The cloth library</div><h2 class="serif">Six cloths this season</h2>
+ <div class="swatches">
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#ECE5D6"></div><div class="zig"></div><div class="n serif">Ivory Wool</div><div class="m">3 pieces</div></div>
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#4A2C20"></div><div class="zig"></div><div class="n serif">Chocolate</div><div class="m">4 pieces</div></div>
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#1F5139"></div><div class="zig"></div><div class="n serif">Emerald</div><div class="m">1 piece</div></div>
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#1D2745"></div><div class="zig"></div><div class="n serif">Midnight</div><div class="m">1 piece</div></div>
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#8E1B22"></div><div class="zig"></div><div class="n serif">Crimson Satin</div><div class="m">1 piece</div></div>
+  <div class="sw"><div class="tag"></div><div class="cloth" style="background:#E7C8C0"></div><div class="zig"></div><div class="n serif">Blush Embroidery</div><div class="m">1 piece</div></div>
+ </div>
+ <div class="open">
+  <img src="../../assets/photos/w-chocolate-formal-co-ord-set.jpg">
+  <div><div class="k">Swatch No. 02 · Chocolate</div>
+   <h2 class="serif" style="font-size:52px;margin-top:10px">Chocolate Formal Co-ord Set</h2>
+   <p style="margin-top:18px;line-height:1.7;color:#5b534c;max-width:520px">[Fabric and weight to be confirmed by the brand.] The same chocolate cloth also comes as a pleated blazer dress and a men's formal shirt, shown below as companion pieces.</p>
+   <div style="margin-top:28px"><span class="chip" style="background:#4A2C20"></span><span class="chip" style="background:#6b4a37"></span><span class="chip" style="background:#2B2724"></span></div>
+   <p class="k" style="margin-top:28px;color:#2B2724">Size</p><div class="sizes" style="margin-top:10px"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+   <div style="font-size:26px;margin-top:22px" class="serif">₹ [PRICE]</div>
+   <a class="btn">Add to bag</a>
+   <div style="display:flex;gap:16px;margin-top:34px"><img src="../../assets/photos/w-chocolate-blazer-pleated-dress.jpg" style="width:110px;height:140px"><img src="../../assets/photos/m-chocolate-brown-formal-shirt.jpg" style="width:110px;height:140px"><div style="align-self:end;font-size:12px;color:#7d746b">Also cut from this cloth</div></div>
+  </div>
+ </div>
+</section>
+<footer><span>Avievie · Concept P</span><span>Motion: swatch pages fan open on scroll; cloth texture shimmers on hover</span><span>© Avievie</span></footer>
+</body></html>
