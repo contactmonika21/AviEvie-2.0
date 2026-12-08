@@ -6,3 +6,4 @@ Work on improving and redesigning [avievie.com](https://www.avievie.com/).
 - [design/](design/): homepage mockups for three redesign directions (Claude Design canvas source). Live canvas: https://claude.ai/artifact/WEPGKJDGGc2QXFzQLk2RmE
 - [mockups/](mockups/): full-page images of the three homepage directions
 - [assets/photos/](assets/photos/): placeholder model photos (web size) used in the mockups
+- [stitch/](stitch/): designs G, H, I and the design system from Monika (Stitch exports)

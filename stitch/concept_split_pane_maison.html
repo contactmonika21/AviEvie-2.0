@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Split-Pane Maison</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F5F1EA',
+            travertine: '#EAE3D7',
+            sand: '#DDD4C5',
+            ink: '#1C1917',
+            umber: '#6B6257',
+            oxblood: '#6E1E19',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"Spline Sans Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-linen text-ink font-sans antialiased selection:bg-ink selection:text-linen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Split-Screen Sticky Editorial Hero (No Traditional Nav Bar Clutter) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-sand">
+      <!-- Left Sticky Editorial Column (45%) -->
+      <div class="lg:col-span-5 px-8 md:px-14 py-10 flex flex-col justify-between gap-16 bg-linen">
+        <header class="flex items-center justify-between">
+          <a href="#" class="font-serif text-2xl tracking-[0.18em] uppercase text-ink">AviEvie</a>
+          <button type="button" id="bag-btn" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ink hover:text-oxblood transition-colors">
+            <span>Bag (<span id="bag-count">0</span>)</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-6 max-w-md">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-umber">Maison AviEvie · India</span>
+          <h1 class="font-serif text-5xl md:text-6xl leading-[1.06] text-ink font-normal text-balance">
+            Less Noise. <br><em class="italic text-oxblood">Better Cloth.</em>
+          </h1>
+          <p class="text-sm text-umber leading-relaxed text-pretty">
+            An intimate study in Indian tailoring—woollen co-ords, draped satin, and French-cuff shirting designed to outlast seasons.
+          </p>
+
+          <!-- Interactive Chapter Switcher updating Right Showcase -->
+          <div class="flex flex-wrap gap-6 pt-4 border-t border-sand text-xs uppercase tracking-[0.18em]">
+            <button type="button" onclick="setHeroPlate(&#39;../../images/avievie_hero_campaign.jpg&#39;, &#39;Autumn / Winter Duo&#39;, &#39;01&#39;)" class="text-ink border-b border-ink pb-1">01 · Campaign</button>
+            <button type="button" onclick="setHeroPlate(&#39;../../images/womens_offwhite_coord.jpg&#39;, &#39;Off-White Woollen Co-ord&#39;, &#39;02&#39;)" class="text-umber hover:text-ink pb-1">02 · Womenswear</button>
+            <button type="button" onclick="setHeroPlate(&#39;../../images/mens_french_cuff_shirt.jpg&#39;, &#39;Emerald French Cuff&#39;, &#39;03&#39;)" class="text-umber hover:text-ink pb-1">03 · Menswear</button>
+            <button type="button" onclick="setHeroPlate(&#39;../../images/womens_embroidered_lehenga.jpg&#39;, &#39;Festive Lehenga&#39;, &#39;04&#39;)" class="text-umber hover:text-ink pb-1">04 · Festive</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-umber">
+          <a href="#index-roster" class="inline-flex items-center gap-2 uppercase tracking-[0.18em] text-ink hover:text-oxblood">
+            <span>Browse Full Index (16)</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_downward</span>
+          </a>
+          <span class="font-mono" id="hero-plate-num">PLATE 01</span>
+        </div>
+      </div>
+
+      <!-- Right Full-Bleed Tall Campaign Plate (55%) -->
+      <div class="lg:col-span-7 bg-travertine relative min-h-[540px] lg:min-h-[780px]">
+        <img id="hero-plate-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCptqtsLryolSUyZakhUpVrd39skmx621x05TFMWgd8GkIiyfsrdu5c5NTGUD-q9BSC0qhmcv_cV4RfTjzi4iaV4uM7-geEZyDfHiPnCo2LGoujU636NQOnMSMAFznkT0RUtQYDSIK7eBmpHy0Riqpge2nv-0QeerMqR4ZOaHfcKucT-a4UWL89uQL7rypu23RVFyeeHJsyD8ZpEv1GXy02ZnqywQ66AU26oaNxPPuWb3K9A-zN_oAkUrjF60g4Tg" alt="AviEvie Maison Campaign" class="w-full h-full object-cover object-center">
+        <div class="absolute bottom-6 left-6 bg-linen/95 px-4 py-2">
+          <span id="hero-plate-caption" class="font-mono text-[11px] uppercase tracking-[0.15em] text-ink">Autumn / Winter Duo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery-Style Staggered Lookbook (Zero Card Borders) -->
+    <section class="max-w-[1440px] mx-auto w-full px-8 md:px-14 py-24 border-b border-sand">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+        <div class="md:col-span-5">
+          <button type="button" onclick="openQuickShop(&#39;Chocolate Formal Co-ord Set&#39;, 4999, &#39;Twill Suiting · Wide Leg&#39;, &#39;../../images/womens_chocolate_formal_coord.jpg&#39;, [&#39;XS&#39;,&#39;S&#39;,&#39;M&#39;,&#39;L&#39;,&#39;XL&#39;])" class="w-full text-left group">
+            <div class="aspect-[3/4] bg-travertine overflow-hidden mb-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTa70O0EPFYh2LzcYbMDSI8UJl041Q6dNbVStkOs14EIQw5xy8GuGi2BTka-A6fQkKQEqgPlvukBVpTN1Oh_kx9cYOh1T300lKBVv83EpeCj-MZxTnMntbQakTNZoIdHh3eDYpUSMlrTIFQMYSfCJXTJ_4pPGyH8Bi8vjl2v8xbh6xYH-sfK7L0t4xn-lEn-LRHmYiWDq1K8tFsluMEUvl6eeZpf6kEYRjlg1IuMsQPQuEL73WpjLLHxN47HTqm6uiQGp_us6K" alt="Chocolate Formal Co-ord Set" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500">
+            </div>
+            <p class="font-serif text-xl text-ink">Chocolate Formal Co-ord Set</p>
+            <p class="font-mono text-xs text-umber mt-1">₹4,999 · Click to select size</p>
+          </button>
+        </div>
+
+        <div class="md:col-span-4 md:col-start-7 md:pt-24">
+          <button type="button" onclick="openQuickShop(&#39;Midnight Blue French Cuff Shirt&#39;, 3999, &#39;Supima Cotton · Slight Sheen&#39;, &#39;../../images/mens_midnight_blue_shirt.jpg&#39;, [&#39;38&#39;,&#39;40&#39;,&#39;42&#39;,&#39;44&#39;])" class="w-full text-left group">
+            <div class="aspect-[3/4] bg-travertine overflow-hidden mb-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg" alt="Midnight Blue French Cuff Shirt" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500">
+            </div>
+            <p class="font-serif text-xl text-ink">Midnight Blue French Cuff</p>
+            <p class="font-mono text-xs text-umber mt-1">₹3,999 · Click to select size</p>
+          </button>
+        </div>
+
+        <div class="md:col-span-2 md:col-start-11 flex flex-col justify-between gap-8 md:pt-48">
+          <p class="font-serif italic text-lg text-umber leading-relaxed">
+            “Every piece is a quiet letter to self-expression—soft armor, tailored to your own skin.”
+          </p>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink">— Ankit, Founder</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Haute Couture Index Roster (Hover-to-Preview Table instead of Grid) -->
+    <section id="index-roster" class="max-w-[1440px] mx-auto w-full px-8 md:px-14 py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-umber">Archive Index</span>
+          <h2 class="font-serif text-4xl md:text-5xl text-ink mt-2">The Complete Collection</h2>
+        </div>
+        <div class="flex gap-6 text-xs uppercase tracking-[0.18em]">
+          <button type="button" onclick="renderRoster(&#39;all&#39;)" class="roster-tab text-ink border-b border-ink pb-1">All (15)</button>
+          <button type="button" onclick="renderRoster(&#39;women&#39;)" class="roster-tab text-umber hover:text-ink pb-1">Women (10)</button>
+          <button type="button" onclick="renderRoster(&#39;men&#39;)" class="roster-tab text-umber hover:text-ink pb-1">Men (5)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Interactive Index List -->
+        <div id="roster-list" class="lg:col-span-7 divide-y divide-sand border-y border-sand"></div>
+
+        <!-- Right Sticky Floating Preview Frame -->
+        <div class="lg:col-span-5 lg:sticky lg:top-10">
+          <div class="bg-travertine p-6 flex flex-col gap-4">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-sand">
+              <img id="roster-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06" alt="Garment Preview" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
+                <h3 id="roster-preview-title" class="font-serif text-xl text-ink">Chocolate Blazer Pleated Dress</h3>
+                <p id="roster-preview-meta" class="text-xs text-umber mt-1">Structured Suiting · Mid-Length Pleat</p>
+              </div>
+              <button type="button" id="roster-preview-cta" class="shrink-0 px-5 py-2.5 bg-ink text-linen text-[11px] uppercase tracking-widest hover:bg-oxblood transition-colors">
+                Select Size
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Footer -->
+    <footer class="bg-travertine border-t border-sand py-12 px-8 md:px-14">
+      <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-umber">
+        <span class="font-serif text-lg uppercase tracking-[0.2em] text-ink">AviEvie</span>
+        <span>Greater Noida Atelier · Made in India</span>
+        <span class="font-mono">© 2026 AviEvie Luxe</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick-Shop Drawer -->
+  <dialog id="quick-shop" class="m-0 ml-auto h-full max-h-full w-full max-w-md bg-linen text-ink border-l border-sand p-0 backdrop:bg-ink/40">
+    <div class="h-full flex flex-col justify-between p-8">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-sand pb-4">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-umber">Garment Specification</span>
+          <button type="button" onclick="document.getElementById(&#39;quick-shop&#39;).close()" aria-label="Close" class="text-ink hover:text-oxblood">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="aspect-[3/4] w-full bg-travertine overflow-hidden">
+          <img id="qs-img" src alt class="w-full h-full object-cover object-top">
+        </div>
+        <div>
+          <h3 id="qs-title" class="font-serif text-2xl text-ink"></h3>
+          <p id="qs-meta" class="text-xs text-umber mt-1"></p>
+          <p id="qs-price" class="font-mono text-sm text-oxblood mt-2"></p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-sand">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-umber mb-3">Select Size to Add to Bag</p>
+        <div id="qs-sizes" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||99df1e6950b5e895===../../images/womens_chocolate_formal_coord.jpg|||d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg|||f86fa22191f6806f===../../images/mens_black_french_cuff.jpg|||080e52a2973d9766===../../images/womens_black_gold_coord.jpg|||b5feb50aca065fcb===../../images/womens_black_mini_dress.jpg|||7fde4efefd14fb6a===../../images/mens_white_maroon_shirt.jpg|||0d799c1815586062===../../images/womens_grey_midi_dress.jpg|||3507aa851a3ea954===../../images/womens_khaki_lapel_top.jpg|||fe3466f465535d39===../../images/mens_chocolate_shirt.jpg|||f6d475a453a98164===../../images/womens_light_brown_vest.jpg">
+    const ITEMS = [
+      { title: 'Chocolate Blazer Pleated Dress', price: 4999, meta: 'Structured Suiting · Midi', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Off-White Woollen Co-ord Set', price: 4999, meta: 'Woollen Blend · Tailored', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Emerald French Cuff Shirt', price: 3999, meta: 'Egyptian Cotton · Slim Fit', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38','40','42','44'] },
+      { title: 'Crimson Draped Satin Midi', price: 4999, meta: 'Lustre Satin · Evening', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS','S','M','L'] },
+      { title: 'Midnight Blue French Cuff Shirt', price: 3999, meta: 'Supima Cotton · Slight Sheen', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38','40','42','44'] },
+      { title: 'Chocolate Formal Co-ord Set', price: 4999, meta: 'Twill Suiting · Wide Leg', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTa70O0EPFYh2LzcYbMDSI8UJl041Q6dNbVStkOs14EIQw5xy8GuGi2BTka-A6fQkKQEqgPlvukBVpTN1Oh_kx9cYOh1T300lKBVv83EpeCj-MZxTnMntbQakTNZoIdHh3eDYpUSMlrTIFQMYSfCJXTJ_4pPGyH8Bi8vjl2v8xbh6xYH-sfK7L0t4xn-lEn-LRHmYiWDq1K8tFsluMEUvl6eeZpf6kEYRjlg1IuMsQPQuEL73WpjLLHxN47HTqm6uiQGp_us6K', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Embroidered Lehenga Choli', price: 8999, meta: 'Silk Blend · Handwork', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw', sizes: ['XS','S','M','L'] },
+      { title: 'Jet Black French Cuff Shirt', price: 3999, meta: 'Stretch Cotton · Double Cuff', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCPtTpA9dtF8fntrB_N4WpASX-ikeklHeru5jhLJz2n0uu-8EwHWw1ufaw5hjBAB6SqiDWWKl6DJjN5FGEvEE41EnnpC2_OUu8P6_t3LFzcYymi8AHulTayQWLCtQbSmwwR8m7CRFpscTssXhtRwG6dtzPnkpmjTecDumyzHjj7u1dIibLdocQ0Zhrxj75nzDqRaeGML9p7vKe21HHuwg5accWqk8_Jmo1PHtWgd2NDr9QNCFDLN9eItatrlDYzPg', sizes: ['38','40','42','44'] },
+      { title: 'Black & Gold Woollen Co-ord', price: 5499, meta: 'Fine Wool · Accent Trim', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc', sizes: ['XS','S','M','L'] },
+      { title: 'Black Full-Sleeve Mini Dress', price: 4499, meta: 'Crepe Knit · Sculpted', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBXnA0JY1G1vLLiZDI5TghSJTg6rwZ06vTs0mPN5ePokLSHCZ3IcsIi_gJyHMRs2nK1OSId9uzyc5Sdg9X7qlrMHTTCZ0GqOLaemHhrsnz9z56tlBqXJrPPXMAhuETI-a2GJ0E-FnkB-qBqZq-UENk-7PbVv5vnzG4vzu6Lj1Lst7oOwzv_nszbTjh_zQMbiY3Sk8SUWPqcgn8QMgRe1mMnsggxQLKunYqggb5IB444RL4HRBRfwLM8jSnXk0Gqkhps', sizes: ['XS','S','M','L'] },
+      { title: 'White & Maroon Contrast Shirt', price: 3999, meta: 'Poplin Cotton · Tailored', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCWKlLMcHdtmf0ZshsApofL14-lnVEinlauxmdn2mOl44BCqhO9bOkp2nZADhepLY5Td322riuMURiulp9P9H9sUUOWQD59K2Y5FcmOCPwERTnTUyLCK4KhrhuAlyTPrhLhgr7HRYmFNwlB5Qg9bMuX8bq5qpvQ2fDgIe887ayB8EfWzMfAorwaTINPmYVfb_NpiCYm5Tf6TpnpKytWUlB_ScezqVgFbYaGwvk7Y7sRdUPbtXFSwbVIc16qWnclqb4x', sizes: ['38','40','42','44'] },
+      { title: 'Heather Grey Woollen Midi', price: 4999, meta: 'Brushed Wool · Minimal', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDp-4Y_Xk_eQ715aGT9rwq0jwLKlJfjl0Ii3qACp0eKhZsh-m5gtmxEQtJtwa9IH1TaMfEIm8HEZFk0jfKuY7jqMIdrR5Gke4svuR0PechJ-Rb3SONhukwnVgwdto2lvvz_Ngt0Zl4WCFDy8L9YInGIQBiZ4VcUCZq-tySs-7Rq_J6MgUxpiiEEJMUQu_yKvDwrrti3EUygvw0lxuIIPcuT8oKEs3uYgREqFrBs-hYyqqmM343vszEf8OyGJoZOBQ', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Khaki Lapel Collar Top', price: 3999, meta: 'Crisp Cotton · Structured', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLXCtTBlKhge8bawLGebuuVdoPdYzwLEwCbYUnYpowTdBDJccGYyMkiKz81D-yUXtYeX0M6K_8bxWSQEWrS5H_QHz9c9chnVgFszgMPMUwP8sNSEP3vhrQqtER_Zhy0c2ODWxhLfZwWW8WRBHytvoCeiiOUG3bFFTRFZt_JHBT55Yga5YW5K_Lx4xcejfjv1XMRJPvgNj6_l5FXZj94swRGwEmaWTEcfwvQdcFcQB2DxIbuOEj9v4rljF6rNmSNKo', sizes: ['XS','S','M','L'] },
+      { title: 'Chocolate Slim Fit Shirt', price: 3999, meta: 'Twill Weave · French Cuff', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy6G4n8KB0CsKnueE4LWLRYHtL8FXF_m6v9toSY_nhRvZnIJsVgRfUPbvVDKs3TzyE8FRRFWJm5l2eNSzfkBeLaXi0Dkc-IHSVNDS3dsgncduEDB4mjoKmgrSLmYcKeNUYybpm05N9TeMR1blPllUSSV-gR7k_qw5prF2lje7lD1XXN44W9DDKd1ZFT2jm79Pgehpti_r5JPTtcurvBWqVFgcdTWqeBhHVkD-Mag3zBkxGtOmntHkbElIqCEk', sizes: ['38','40','42','44'] },
+      { title: 'Camel Sleeveless Vest Coat', price: 3999, meta: 'Tailored Wool · Layering', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBNQvgPanEIEkvjTKOw9b4mnZxcHD-MWCD_X1UFZ0XgrnfpaT3Xn4fOmkQlWfpLeFN1zymPtOLpiQngyViECQhWrIdjSYx4urIUXS2xpvDPTgfEZp0kRUpzS9Ck3XHMnTIDyPnBmhJOhFxfmePKATpTz4em6_rLbgJgx11TSBvxEN2laCT2uEpnOtsQwPsZFHaiyka2S7Bj17fSc1RnML7z9DTl2krdxzO8smuVAsUNZIGfA-qscGPKNI5y5npmw8zh', sizes: ['XS','S','M','L'] }
+    ];
+
+    let bagCount = 0;
+    let activeItem = ITEMS[0];
+
+    function setHeroPlate(img, caption, num) {
+      document.getElementById('hero-plate-img').src = img;
+      document.getElementById('hero-plate-caption').textContent = caption;
+      document.getElementById('hero-plate-num').textContent = 'PLATE ' + num;
+    }
+
+    function previewRosterItem(idx) {
+      activeItem = ITEMS[idx];
+      document.getElementById('roster-preview-img').src = activeItem.img;
+      document.getElementById('roster-preview-title').textContent = activeItem.title;
+      document.getElementById('roster-preview-meta').textContent = activeItem.meta;
+    }
+
+    function openQuickShop(title, price, meta, img, sizes) {
+      document.getElementById('qs-title').textContent = title;
+      document.getElementById('qs-meta').textContent = meta;
+      document.getElementById('qs-price').textContent = '₹' + price.toLocaleString('en-IN');
+      document.getElementById('qs-img').src = img;
+      document.getElementById('qs-sizes').innerHTML = sizes.map(s => `
+        <button type="button" onclick="bagCount++; document.getElementById('bag-count').textContent = bagCount; document.getElementById('quick-shop').close();" class="px-4 py-2 border border-ink font-mono text-xs text-ink hover:bg-ink hover:text-linen transition-colors">${s}</button>
+      `).join('');
+      document.getElementById('quick-shop').showModal();
+    }
+
+    document.getElementById('roster-preview-cta').addEventListener('click', () => {
+      openQuickShop(activeItem.title, activeItem.price, activeItem.meta, activeItem.img, activeItem.sizes);
+    });
+
+    function renderRoster(cat) {
+      const list = cat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === cat);
+      document.getElementById('roster-list').innerHTML = list.map((item) => {
+        const globalIdx = ITEMS.indexOf(item);
+        return `
+          <button
+            type="button"
+            onmouseenter="previewRosterItem(${globalIdx})"
+            onclick="openQuickShop('${item.title}', ${item.price}, '${item.meta}', '${item.img}', ${JSON.stringify(item.sizes).replace(/"/g, "'")})"
+            class="w-full py-4 flex items-baseline justify-between gap-4 text-left group hover:pl-2 transition-all"
+          >
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-[11px] text-umber">${String(globalIdx + 1).padStart(2, '0')}</span>
+              <span class="font-serif text-xl text-ink group-hover:text-oxblood transition-colors">${item.title}</span>
+            </div>
+            <div class="flex items-baseline gap-6 shrink-0">
+              <span class="hidden sm:inline text-xs text-umber">${item.meta}</span>
+              <span class="font-mono text-xs text-ink tabular-nums">₹${item.price.toLocaleString('en-IN')}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    renderRoster('all');
+  </script>
+
+
+</body></html>

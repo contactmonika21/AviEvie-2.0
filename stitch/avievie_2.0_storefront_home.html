@@ -1,0 +1,578 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Contemporary Indian Luxury Tailoring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D1B19',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#32302E',
+        'on-primary-container': '#F6EFEC',
+        'secondary': '#675D52',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFE0D3',
+        'on-secondary-container': '#211A12',
+        'accent': '#9E3B2E',
+        'on-accent': '#FFFFFF',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'surface-container-highest': '#E5E2DD',
+        'on-surface': '#1C1C19',
+        'on-surface-variant': '#4B4640',
+        'outline': '#7D766F',
+        'outline-variant': '#CEC5BD',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Raleway:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .didone-hero-wordmark {
+      font-variation-settings: 'opsz' 96;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Silent Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#catalogue" data-filter-trigger="women" class="font-label text-label-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Women</span>
+          </a>
+          <a href="#catalogue" data-filter-trigger="men" class="font-label text-label-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Men</span>
+          </a>
+          <a href="#edits" class="font-label text-label-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Edits</span>
+          </a>
+          <a href="#story" class="font-label text-label-lg uppercase text-on-surface hover:text-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Our Story</span>
+          </a>
+        </nav>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Open navigation" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#" class="font-display text-headline-md tracking-tight text-on-surface uppercase">
+          <span data-design-text-token="headline-md">AviEvie</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden sm:inline-block font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">IN · ₹</span>
+          <a href="#catalogue" aria-label="Search collection" class="inline-flex items-center justify-center w-9 h-9 text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+          <button type="button" id="open-bag-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-outline-variant bg-surface-container-lowest text-on-surface uppercase hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Bag (<span id="bag-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Signature Didone-and-Plane Hero -->
+      <section class="relative border-b border-outline-variant bg-surface overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl pb-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+
+            <!-- Left Editorial Lede -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-xl pb-gutter-lg lg:pb-section">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-block w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Autumn / Winter · Small-Batch Release</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md max-w-md">
+                <p data-design-text-token="headline-lg" class="font-headline italic text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                  Tailored in India. Worn with quiet confidence.
+                </p>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Architectural woollen co-ords, draped satin silhouettes, and Egyptian cotton French-cuff shirting—crafted without excess.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-gutter-xl">
+                <a href="#catalogue" class="inline-flex items-center gap-gutter-sm text-on-surface uppercase border-b border-primary pb-gutter-xs hover:text-accent hover:border-accent transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Collection</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#story" class="inline-flex items-center gap-gutter-xs text-on-surface-variant uppercase hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">The Atelier</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Hero Image Plane -->
+            <div class="lg:col-span-7 relative">
+              <div class="aspect-[16/10] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCptqtsLryolSUyZakhUpVrd39skmx621x05TFMWgd8GkIiyfsrdu5c5NTGUD-q9BSC0qhmcv_cV4RfTjzi4iaV4uM7-geEZyDfHiPnCo2LGoujU636NQOnMSMAFznkT0RUtQYDSIK7eBmpHy0Riqpge2nv-0QeerMqR4ZOaHfcKucT-a4UWL89uQL7rypu23RVFyeeHJsyD8ZpEv1GXy02ZnqywQ66AU26oaNxPPuWb3K9A-zN_oAkUrjF60g4Tg" alt="AviEvie Autumn Winter Campaign featuring tailored off-white woollen co-ord and midnight blue French cuff shirt" class="w-full h-full object-cover object-center">
+              </div>
+            </div>
+          </div>
+
+          <!-- Monumental Z-Layered Didone Wordmark intersecting the lower plane -->
+          <div class="relative z-10 -mt-6 md:-mt-12 pointer-events-none select-none flex items-baseline justify-between">
+            <h1 data-design-text-token="display-xl" class="didone-hero-wordmark font-display text-display-xl-mobile md:text-display-xl uppercase text-on-surface tracking-tight">
+              AVIEVIE
+            </h1>
+            <span data-design-text-token="mono-sm" class="hidden md:inline-block font-mono text-mono-sm text-on-surface-variant">
+              28.57° N · 77.44° E
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured 3-Column Curated Edits -->
+      <section id="edits" class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-section border-b border-outline-variant">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Curated Edits</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mt-gutter-xs">Three Signatures</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+            Distinct wardrobes built around breathable natural fibers, clean structure, and effortless day-to-evening transitions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Edit 01 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-none flex flex-col h-full">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">Tailored Womenswear</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">01</span>
+            </header>
+            <div class="aspect-[3/4] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw" alt="Women&#39;s Off-White Woollen Co-ord Set" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Structured blazer dresses, sleeveless vest coats, and woollen co-ord sets cut for modern poise.
+              </p>
+              <a href="#catalogue" data-filter-trigger="women" class="inline-flex items-center gap-gutter-xs text-on-surface uppercase hover:text-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Shop Women (10)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Edit 02 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-none flex flex-col h-full">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">French-Cuff Shirting</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">02</span>
+            </header>
+            <div class="aspect-[3/4] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY" alt="Men&#39;s Emerald French Cuff Shirt" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Slim-fit Egyptian and Supima cotton shirts with crisp double cuffs designed for boardrooms and celebrations.
+              </p>
+              <a href="#catalogue" data-filter-trigger="men" class="inline-flex items-center gap-gutter-xs text-on-surface uppercase hover:text-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Shop Men (5)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Edit 03 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-none flex flex-col h-full">
+            <header class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface">Evening &amp; Festive</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">03</span>
+            </header>
+            <div class="aspect-[3/4] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw" alt="Women&#39;s Blush Embroidered Lehenga Choli" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Draped satin midis and hand-finished silk-blend occasionwear crafted for effortless evening presence.
+              </p>
+              <a href="#catalogue" data-filter-trigger="evening" class="inline-flex items-center gap-gutter-xs text-on-surface uppercase hover:text-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Shop Evening</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Uniform 4-Column Shoppable Catalogue -->
+      <section id="catalogue" class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Complete Archive</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mt-gutter-xs">The Collection</h2>
+          </div>
+
+          <!-- Horizontal Filter Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Collection categories" class="flex flex-wrap items-center gap-gutter-lg border-b border-outline-variant">
+              <button role="tab" aria-selected="true" data-filter="all" class="filter-tab pb-gutter-sm border-b-2 border-primary text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">All (16)</span>
+              </button>
+              <button role="tab" aria-selected="false" data-filter="women" class="filter-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Women (10)</span>
+              </button>
+              <button role="tab" aria-selected="false" data-filter="men" class="filter-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Men (5)</span>
+              </button>
+              <button role="tab" aria-selected="false" data-filter="evening" class="filter-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Evening</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Populated cleanly via inline script so hover quick-size & bag drawer work seamlessly -->
+        </div>
+      </section>
+
+      <!-- House Story & Fabric Transparency -->
+      <section id="story" class="bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Our Story</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface mt-gutter-xs text-balance">
+                Stitched with resilience, lined with quiet joy.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-gutter-md text-pretty">
+                Born in India and designed for the world, AviEvie began with a simple question from friends and strangers on the street: “Where did you get that?” Every garment is a quiet statement of fit, fabric honesty, and enduring form.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">01 / FABRIC</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Egyptian Cotton</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty">
+                    Long-staple breathable weaves engineered for Indian climates and crisp drape.
+                  </p>
+                </div>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">02 / CRAFT</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Small-Batch Tailoring</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty">
+                    Precision French cuffs, structured lapels, and hand-checked seam finishing.
+                  </p>
+                </div>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">03 / SERVICE</span>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">14-Day Easy Exchange</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs text-pretty">
+                    Complimentary pan-India shipping, transparent size charts, and direct stylist care.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg md:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <span data-design-text-token="headline-md" class="font-display text-headline-md uppercase text-on-surface">AviEvie</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs text-pretty">
+              Contemporary Indian womenswear and menswear. Designed in Greater Noida, worn everywhere.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Collections</span>
+            <a href="#catalogue" class="font-body text-body-md text-on-surface hover:text-accent">Women&#39;s Tailoring</a>
+            <a href="#catalogue" class="font-body text-body-md text-on-surface hover:text-accent">Men&#39;s French Cuffs</a>
+            <a href="#catalogue" class="font-body text-body-md text-on-surface hover:text-accent">Evening &amp; Festive</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Client Care</span>
+            <a href="#story" class="font-body text-body-md text-on-surface hover:text-accent">Size Guide</a>
+            <a href="#story" class="font-body text-body-md text-on-surface hover:text-accent">Shipping &amp; Returns</a>
+            <a href="#story" class="font-body text-body-md text-on-surface hover:text-accent">Contact Atelier</a>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Private Dispatch</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Early access to small-batch seasonal drops. No noise.
+            </p>
+            <form class="flex items-end gap-gutter-sm mt-gutter-xs" onsubmit="event.preventDefault(); this.reset();">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" placeholder="you@domain.com" class="flex-1 bg-transparent border-0 border-b border-primary px-0 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:border-accent">
+              <button type="submit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="border border-primary px-gutter-lg py-gutter-sm font-label text-label-lg uppercase text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Join</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">© 2026 AviEvie Luxe. All rights reserved.</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Ship to: India (INR ₹)</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <dialog id="bag-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="bag-drawer-title" class="m-0 ml-auto h-full max-h-full w-full max-w-md bg-surface text-on-surface border-l border-outline-variant p-0 backdrop:bg-primary/40">
+    <div class="h-full flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+        <h2 id="bag-drawer-title" data-design-text-token="title-md" class="font-title text-title-md uppercase tracking-widest text-on-surface">
+          Your Bag
+        </h2>
+        <button type="button" id="close-bag-btn" aria-label="Close bag" class="inline-flex items-center justify-center w-8 h-8 text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="bag-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant italic">Your bag is currently empty. Select a size on any piece to add it.</p>
+      </div>
+
+      <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-surface-variant">Subtotal</span>
+          <span id="bag-subtotal" data-design-text-token="title-lg" class="font-mono text-title-lg text-on-surface tabular-nums">₹0</span>
+        </div>
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full bg-primary text-on-primary py-gutter-md uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Proceed to Checkout</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||99df1e6950b5e895===../../images/womens_chocolate_formal_coord.jpg|||d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg|||f86fa22191f6806f===../../images/mens_black_french_cuff.jpg|||080e52a2973d9766===../../images/womens_black_gold_coord.jpg|||b5feb50aca065fcb===../../images/womens_black_mini_dress.jpg|||7fde4efefd14fb6a===../../images/mens_white_maroon_shirt.jpg|||0d799c1815586062===../../images/womens_grey_midi_dress.jpg|||3507aa851a3ea954===../../images/womens_khaki_lapel_top.jpg|||fe3466f465535d39===../../images/mens_chocolate_shirt.jpg|||f6d475a453a98164===../../images/womens_light_brown_vest.jpg">
+    const PRODUCTS = [
+      { id: 'w1', title: 'Chocolate Blazer Pleated Dress', price: 4999, meta: 'Structured Suiting · Midi', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'w2', title: 'Off-White Woollen Co-ord Set', price: 4999, meta: 'Woollen Blend · Tailored', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'm1', title: 'Emerald French Cuff Shirt', price: 3999, meta: 'Egyptian Cotton · Slim Fit', category: 'men', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38', '40', '42', '44'] },
+      { id: 'w3', title: 'Crimson Draped Satin Midi', price: 4999, meta: 'Lustre Satin · Evening', category: 'women', tags: ['women', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS', 'S', 'M', 'L'] },
+      { id: 'm2', title: 'Midnight Blue French Cuff Shirt', price: 3999, meta: 'Supima Cotton · Slight Sheen', category: 'men', tags: ['men', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38', '40', '42', '44'] },
+      { id: 'w4', title: 'Chocolate Formal Co-ord Set', price: 4999, meta: 'Twill Suiting · Wide Leg', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTa70O0EPFYh2LzcYbMDSI8UJl041Q6dNbVStkOs14EIQw5xy8GuGi2BTka-A6fQkKQEqgPlvukBVpTN1Oh_kx9cYOh1T300lKBVv83EpeCj-MZxTnMntbQakTNZoIdHh3eDYpUSMlrTIFQMYSfCJXTJ_4pPGyH8Bi8vjl2v8xbh6xYH-sfK7L0t4xn-lEn-LRHmYiWDq1K8tFsluMEUvl6eeZpf6kEYRjlg1IuMsQPQuEL73WpjLLHxN47HTqm6uiQGp_us6K', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'w5', title: 'Blush Embroidered Lehenga Choli', price: 8999, meta: 'Silk Blend · Handwork', category: 'women', tags: ['women', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw', sizes: ['XS', 'S', 'M', 'L'] },
+      { id: 'm3', title: 'Jet Black French Cuff Shirt', price: 3999, meta: 'Stretch Cotton · Double Cuff', category: 'men', tags: ['men', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCPtTpA9dtF8fntrB_N4WpASX-ikeklHeru5jhLJz2n0uu-8EwHWw1ufaw5hjBAB6SqiDWWKl6DJjN5FGEvEE41EnnpC2_OUu8P6_t3LFzcYymi8AHulTayQWLCtQbSmwwR8m7CRFpscTssXhtRwG6dtzPnkpmjTecDumyzHjj7u1dIibLdocQ0Zhrxj75nzDqRaeGML9p7vKe21HHuwg5accWqk8_Jmo1PHtWgd2NDr9QNCFDLN9eItatrlDYzPg', sizes: ['38', '40', '42', '44'] },
+      { id: 'w6', title: 'Black & Gold Woollen Co-ord', price: 5499, meta: 'Fine Wool · Accent Trim', category: 'women', tags: ['women', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc', sizes: ['XS', 'S', 'M', 'L'] },
+      { id: 'w7', title: 'Black Full-Sleeve Mini Dress', price: 4499, meta: 'Crepe Knit · Sculpted', category: 'women', tags: ['women', 'evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBXnA0JY1G1vLLiZDI5TghSJTg6rwZ06vTs0mPN5ePokLSHCZ3IcsIi_gJyHMRs2nK1OSId9uzyc5Sdg9X7qlrMHTTCZ0GqOLaemHhrsnz9z56tlBqXJrPPXMAhuETI-a2GJ0E-FnkB-qBqZq-UENk-7PbVv5vnzG4vzu6Lj1Lst7oOwzv_nszbTjh_zQMbiY3Sk8SUWPqcgn8QMgRe1mMnsggxQLKunYqggb5IB444RL4HRBRfwLM8jSnXk0Gqkhps', sizes: ['XS', 'S', 'M', 'L'] },
+      { id: 'm4', title: 'White & Maroon Contrast Shirt', price: 3999, meta: 'Poplin Cotton · Tailored', category: 'men', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCWKlLMcHdtmf0ZshsApofL14-lnVEinlauxmdn2mOl44BCqhO9bOkp2nZADhepLY5Td322riuMURiulp9P9H9sUUOWQD59K2Y5FcmOCPwERTnTUyLCK4KhrhuAlyTPrhLhgr7HRYmFNwlB5Qg9bMuX8bq5qpvQ2fDgIe887ayB8EfWzMfAorwaTINPmYVfb_NpiCYm5Tf6TpnpKytWUlB_ScezqVgFbYaGwvk7Y7sRdUPbtXFSwbVIc16qWnclqb4x', sizes: ['38', '40', '42', '44'] },
+      { id: 'w8', title: 'Heather Grey Woollen Midi', price: 4999, meta: 'Brushed Wool · Minimal', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDp-4Y_Xk_eQ715aGT9rwq0jwLKlJfjl0Ii3qACp0eKhZsh-m5gtmxEQtJtwa9IH1TaMfEIm8HEZFk0jfKuY7jqMIdrR5Gke4svuR0PechJ-Rb3SONhukwnVgwdto2lvvz_Ngt0Zl4WCFDy8L9YInGIQBiZ4VcUCZq-tySs-7Rq_J6MgUxpiiEEJMUQu_yKvDwrrti3EUygvw0lxuIIPcuT8oKEs3uYgREqFrBs-hYyqqmM343vszEf8OyGJoZOBQ', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'w9', title: 'Khaki Lapel Collar Top', price: 3999, meta: 'Crisp Cotton · Structured', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLXCtTBlKhge8bawLGebuuVdoPdYzwLEwCbYUnYpowTdBDJccGYyMkiKz81D-yUXtYeX0M6K_8bxWSQEWrS5H_QHz9c9chnVgFszgMPMUwP8sNSEP3vhrQqtER_Zhy0c2ODWxhLfZwWW8WRBHytvoCeiiOUG3bFFTRFZt_JHBT55Yga5YW5K_Lx4xcejfjv1XMRJPvgNj6_l5FXZj94swRGwEmaWTEcfwvQdcFcQB2DxIbuOEj9v4rljF6rNmSNKo', sizes: ['XS', 'S', 'M', 'L'] },
+      { id: 'm5', title: 'Chocolate Slim Fit Shirt', price: 3999, meta: 'Twill Weave · French Cuff', category: 'men', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy6G4n8KB0CsKnueE4LWLRYHtL8FXF_m6v9toSY_nhRvZnIJsVgRfUPbvVDKs3TzyE8FRRFWJm5l2eNSzfkBeLaXi0Dkc-IHSVNDS3dsgncduEDB4mjoKmgrSLmYcKeNUYybpm05N9TeMR1blPllUSSV-gR7k_qw5prF2lje7lD1XXN44W9DDKd1ZFT2jm79Pgehpti_r5JPTtcurvBWqVFgcdTWqeBhHVkD-Mag3zBkxGtOmntHkbElIqCEk', sizes: ['38', '40', '42', '44'] },
+      { id: 'w10', title: 'Camel Sleeveless Vest Coat', price: 3999, meta: 'Tailored Wool · Layering', category: 'women', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBNQvgPanEIEkvjTKOw9b4mnZxcHD-MWCD_X1UFZ0XgrnfpaT3Xn4fOmkQlWfpLeFN1zymPtOLpiQngyViECQhWrIdjSYx4urIUXS2xpvDPTgfEZp0kRUpzS9Ck3XHMnTIDyPnBmhJOhFxfmePKATpTz4em6_rLbgJgx11TSBvxEN2laCT2uEpnOtsQwPsZFHaiyka2S7Bj17fSc1RnML7z9DTl2krdxzO8smuVAsUNZIGfA-qscGPKNI5y5npmw8zh', sizes: ['XS', 'S', 'M', 'L'] }
+    ];
+
+    const bag = [];
+    const grid = document.getElementById('product-grid');
+    const bagDrawer = document.getElementById('bag-drawer');
+    const bagCount = document.getElementById('bag-count');
+    const bagItemsEl = document.getElementById('bag-items');
+    const bagSubtotalEl = document.getElementById('bag-subtotal');
+
+    function formatINR(num) {
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function renderGrid(filter = 'all') {
+      const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.tags.includes(filter));
+      grid.innerHTML = items.map(item => `
+        <article
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="group bg-surface-container-lowest border border-outline-variant rounded-none flex flex-col h-full overflow-hidden transition-colors duration-state-change hover:border-primary"
+        >
+          <div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+            <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-[1.03]" />
+            <div class="absolute inset-x-0 bottom-0 bg-surface/95 border-t border-outline-variant p-gutter-sm opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-state-change flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant pl-gutter-xs">Quick Add</span>
+              <div class="flex items-center gap-gutter-xs">
+                ${item.sizes.map(sz => `
+                  <button
+                    type="button"
+                    onclick="addToBag('${item.id}', '${sz}')"
+                    class="px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface border border-outline-variant hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change"
+                  >${sz}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs border-t border-outline-variant">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">${item.title}</h3>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${item.meta}</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0">${formatINR(item.price)}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToBag(productId, size) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = bag.find(b => b.id === productId && b.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ ...product, size, qty: 1 });
+      }
+      renderBag();
+      bagDrawer.showModal();
+    }
+
+    function renderBag() {
+      const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+      bagCount.textContent = totalCount;
+      bagSubtotalEl.textContent = formatINR(subtotal);
+
+      if (bag.length === 0) {
+        bagItemsEl.innerHTML = '<p class="font-body text-body-md text-on-surface-variant italic">Your bag is currently empty. Select a size on any piece to add it.</p>';
+        return;
+      }
+
+      bagItemsEl.innerHTML = bag.map((item, idx) => `
+        <div class="flex gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <img src="${item.img}" alt="${item.title}" class="w-16 h-20 object-cover object-top bg-surface-container shrink-0" />
+          <div class="flex-1 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface">${item.title}</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums">${formatINR(item.price * item.qty)}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant">Size ${item.size} · Qty ${item.qty}</span>
+              <button type="button" onclick="bag.splice(${idx}, 1); renderBag();" class="font-label text-label-sm uppercase text-on-surface-variant hover:text-accent">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('border-primary', 'text-on-surface');
+          t.classList.add('border-transparent', 'text-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('border-primary', 'text-on-surface');
+        tab.classList.remove('border-transparent', 'text-on-surface-variant');
+        renderGrid(tab.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll('[data-filter-trigger]').forEach(link => {
+      link.addEventListener('click', () => {
+        const target = link.dataset.filterTrigger;
+        const tab = document.querySelector(`.filter-tab[data-filter="${target}"]`);
+        if (tab) tab.click();
+      });
+    });
+
+    document.getElementById('open-bag-btn').addEventListener('click', () => bagDrawer.showModal());
+    document.getElementById('close-bag-btn').addEventListener('click', () => bagDrawer.close());
+
+    renderGrid('all');
+  </script>
+
+
+</body></html>
