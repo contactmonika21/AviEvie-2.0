@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Atelier Fitting Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0E1520',
+            slatebench: '#162030',
+            silver: '#EAE6DF',
+            pewter: '#9CA3AF',
+            copper: '#D98A5F',
+            hairline: '#263244',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=JetBrains+Mono:wght@400&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-navy text-silver font-sans antialiased">
+
+  <!-- Bespoke Digital Fitting Room Workbench (No Scroll Grid) -->
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Workbench Bar -->
+    <header class="border-b border-hairline px-6 md:px-10 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="font-serif text-2xl tracking-widest uppercase text-silver">AviEvie</span>
+        <span class="font-mono text-[11px] uppercase text-copper">Bespoke Fitting Bench</span>
+      </div>
+      <div class="flex items-center gap-6 font-mono text-xs">
+        <span class="hidden sm:inline text-pewter">ATELIER · IN</span>
+        <span class="px-4 py-1.5 border border-silver/30 text-silver">Bag (<span id="bag-count">0</span>)</span>
+      </div>
+    </header>
+
+    <!-- 3-Pane Interactive Configurator Stage -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Pane: Silhouette Selector (3 cols) -->
+      <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-hairline p-6 flex flex-col gap-6">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-pewter">01 / Select Garment</span>
+          <h2 class="font-serif text-2xl text-silver mt-1">Atelier Wardrobe</h2>
+        </div>
+
+        <div id="garment-list" class="flex flex-col divide-y divide-hairline border-y border-hairline"></div>
+      </aside>
+
+      <!-- Center Pane: Live Model Inspection Stage (5 cols) -->
+      <section class="lg:col-span-5 bg-slatebench p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-hairline">
+        <div class="w-full max-w-md aspect-[3/4] bg-navy overflow-hidden">
+          <img id="bench-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg" alt="Selected Garment" class="w-full h-full object-cover object-top">
+        </div>
+      </section>
+
+      <!-- Right Pane: Fabric Provenance, Fit & Acquisition (4 cols) -->
+      <section class="lg:col-span-4 p-8 flex flex-col justify-between gap-8">
+        <div class="flex flex-col gap-6">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-copper">02 / Garment Specification</span>
+            <h1 id="bench-title" class="font-serif text-3xl text-silver mt-2 leading-tight">Midnight Blue French Cuff</h1>
+            <p id="bench-price" class="font-mono text-lg text-copper mt-2">₹3,999</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 py-5 border-y border-hairline font-mono text-xs">
+            <div>
+              <span class="text-pewter block text-[10px] uppercase">Cloth</span>
+              <span id="bench-cloth" class="text-silver mt-1 block">Supima Cotton</span>
+            </div>
+            <div>
+              <span class="text-pewter block text-[10px] uppercase">Cut</span>
+              <span id="bench-cut" class="text-silver mt-1 block">Slim Tailored</span>
+            </div>
+            <div>
+              <span class="text-pewter block text-[10px] uppercase">Detail</span>
+              <span id="bench-detail" class="text-silver mt-1 block">French Double Cuff</span>
+            </div>
+            <div>
+              <span class="text-pewter block text-[10px] uppercase">Origin</span>
+              <span class="text-silver mt-1 block">Greater Noida, IN</span>
+            </div>
+          </div>
+
+          <p id="bench-notes" class="text-sm text-pewter leading-relaxed">
+            Woven with a subtle evening sheen and reinforced collar stays. Designed to transition cleanly from executive meetings to black-tie dinners.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-pewter block mb-2">03 / Choose Size</span>
+            <div id="bench-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+          <button type="button" id="bench-add-btn" class="w-full py-4 bg-silver text-navy font-mono text-xs font-semibold uppercase tracking-widest hover:bg-copper hover:text-navy transition-colors">
+            Add Selected Piece to Bag
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script data-stitch-original-script="bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg">
+    const PIECES = [
+      { title: 'Midnight Blue French Cuff', price: 3999, cloth: 'Supima Cotton', cut: 'Slim Tailored', detail: 'French Double Cuff', notes: 'Woven with a subtle evening sheen and reinforced collar stays. Designed to transition cleanly from executive meetings to black-tie dinners.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38','40','42','44'] },
+      { title: 'Chocolate Blazer Pleated Dress', price: 4999, cloth: 'Structured Suiting', cut: 'Midi A-Line', detail: 'Knife-Pleat Skirt', notes: 'Double-breasted blazer bodice flowing into crisp vertical pleats—structured at the shoulder, effortless in motion.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Off-White Woollen Co-ord', price: 4999, cloth: 'Fine Wool Blend', cut: 'Wide-Leg Tailored', detail: '4-Button Vest', notes: 'Breathable warm-ivory woollen tailoring engineered for crisp all-day poise.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS','S','M','L'] },
+      { title: 'Emerald French Cuff Shirt', price: 3999, cloth: 'Egyptian Cotton', cut: 'Slim Fit', detail: 'Contrast White Cuff', notes: 'Rich emerald weave paired with stark white French cuffs for unmistakable evening presence.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38','40','42','44'] },
+      { title: 'Crimson Draped Satin Midi', price: 4999, cloth: 'Lustre Satin', cut: 'Bias Drape', detail: 'Asymmetric Shoulder', notes: 'Fluid crimson satin that catches studio and candlelight without clinging.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS','S','M','L'] },
+      { title: 'Embroidered Lehenga Choli', price: 8999, cloth: 'Silk Blend', cut: 'Full-Length Flare', detail: 'Mirror & Thread Work', notes: 'Soft blush-pink festive ensemble with delicate hand-applied mirrorwork and sheer drape.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw', sizes: ['XS','S','M','L'] }
+    ];
+
+    let bagCount = 0;
+    let selectedSize = '38';
+
+    function selectPiece(idx) {
+      const p = PIECES[idx];
+      selectedSize = p.sizes[0];
+      document.getElementById('bench-img').src = p.img;
+      document.getElementById('bench-title').textContent = p.title;
+      document.getElementById('bench-price').textContent = '₹' + p.price.toLocaleString('en-IN');
+      document.getElementById('bench-cloth').textContent = p.cloth;
+      document.getElementById('bench-cut').textContent = p.cut;
+      document.getElementById('bench-detail').textContent = p.detail;
+      document.getElementById('bench-notes').textContent = p.notes;
+      renderSizes(p.sizes);
+
+      document.querySelectorAll('.piece-btn').forEach((btn, i) => {
+        btn.classList.toggle('text-copper', i === idx);
+        btn.classList.toggle('text-silver', i !== idx);
+      });
+    }
+
+    function renderSizes(sizes) {
+      document.getElementById('bench-sizes').innerHTML = sizes.map(s => `
+        <button type="button" onclick="selectedSize='${s}'; renderSizes(${JSON.stringify(sizes).replace(/"/g, "'")})" class="px-4 py-2 border font-mono text-xs ${selectedSize === s ? 'bg-silver text-navy border-silver' : 'border-hairline text-silver hover:border-silver'}">${s}</button>
+      `).join('');
+    }
+
+    document.getElementById('garment-list').innerHTML = PIECES.map((p, i) => `
+      <button type="button" onclick="selectPiece(${i})" class="piece-btn py-3.5 text-left flex items-baseline justify-between gap-2 ${i === 0 ? 'text-copper' : 'text-silver'} hover:text-copper transition-colors">
+        <span class="font-serif text-lg">${p.title}</span>
+        <span class="font-mono text-xs text-pewter">₹${p.price.toLocaleString('en-IN')}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('bench-add-btn').addEventListener('click', () => {
+      bagCount++;
+      document.getElementById('bag-count').textContent = bagCount;
+    });
+
+    selectPiece(0);
+  </script>
+
+
+</body></html>

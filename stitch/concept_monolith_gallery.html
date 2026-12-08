@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Monolith Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            concrete: '#F4F4F2',
+            stone: '#E6E6E2',
+            pitch: '#0A0A0A',
+            slate: '#5A5A58',
+            crimson: '#C92A2A',
+          },
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-concrete text-pitch font-sans antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Architectural Rail -->
+    <aside class="lg:w-64 lg:shrink-0 bg-concrete border-b lg:border-b-0 lg:border-r border-pitch/15 p-6 lg:p-8 flex flex-col justify-between gap-8 lg:sticky lg:top-0 lg:h-[1024px]" data-stitch-vh="lg:h-[1024px]===lg:h-screen">
+      <div class="flex flex-col gap-10">
+        <div class="flex items-center justify-between">
+          <a href="#" class="text-xl font-bold tracking-tight uppercase">AVIEVIE</a>
+          <span class="w-2.5 h-2.5 rounded-full bg-crimson" aria-hidden="true"></span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-[11px] uppercase text-slate mb-2">Index Filter</span>
+          <button type="button" onclick="filterMosaic(&#39;all&#39;)" class="text-left font-mono text-xs uppercase py-1.5 text-pitch font-bold hover:text-crimson">All Silhouettes [14]</button>
+          <button type="button" onclick="filterMosaic(&#39;women&#39;)" class="text-left font-mono text-xs uppercase py-1.5 text-slate hover:text-pitch">Womenswear [09]</button>
+          <button type="button" onclick="filterMosaic(&#39;men&#39;)" class="text-left font-mono text-xs uppercase py-1.5 text-slate hover:text-pitch">Menswear [05]</button>
+          <button type="button" onclick="filterMosaic(&#39;evening&#39;)" class="text-left font-mono text-xs uppercase py-1.5 text-slate hover:text-pitch">Evening [05]</button>
+        </div>
+
+        <div class="hidden lg:block pt-6 border-t border-pitch/15">
+          <p class="font-mono text-[11px] uppercase text-slate mb-2">Manifesto</p>
+          <p class="text-xs text-slate leading-relaxed">
+            Small-batch Indian tailoring. Zero seasonal excess. Transparent fabric &amp; pricing.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between lg:flex-col lg:items-start gap-4 pt-4 border-t border-pitch/15">
+        <button type="button" id="bag-btn" class="w-full py-3 px-4 bg-pitch text-concrete font-mono text-xs uppercase flex items-center justify-between hover:bg-crimson transition-colors">
+          <span>Bag</span>
+          <span id="bag-count">00</span>
+        </button>
+        <span class="font-mono text-[10px] uppercase text-slate">IN · INR ₹ · 2026</span>
+      </div>
+    </aside>
+
+    <!-- Edge-to-Edge Gutterless Mosaic Wall -->
+    <main class="flex-1">
+      <!-- Wide Brutalist-Minimal Hero Plate -->
+      <section class="relative border-b border-pitch/15">
+        <div class="aspect-[16/9] w-full bg-stone overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAzCPYBysCcIB1pEXKDGTjoDRdw1kKhouFfVIIR4_BRYr_FSBsVYJ02DApsuyDgfIef0AKlIxnEpd3OufwrPKM9CBFAQ4YV41KuqVKtZy_lXH_dlUtOsCywLUc2GsxTBpHpYyiP3Wwe1BpCuwzioHWDOnK1SMTTkr1q-Zw_UWdfpExLgb1-ZPrM8K5Kke6eeInRrsJAj3hEFzzOqWgtFZv3vAbccyTndtnUZ155CrHa9YcdOC7rhX6miz3QSuGjw" alt="AviEvie Monolith Campaign" class="w-full h-full object-cover object-center">
+        </div>
+        <div class="p-6 md:p-10 bg-concrete flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase text-slate">SSENSE / ANTWERP INSPIRED ARCHIVE</span>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight uppercase mt-2">Form Without Ornament.</h1>
+          </div>
+          <p class="font-mono text-xs text-slate max-w-sm">
+            Click any garment plate in the gutterless mosaic below to inspect fabric weight and select size.
+          </p>
+        </div>
+      </section>
+
+      <!-- Gutterless 3-Column Tall Photo Mosaic -->
+      <section id="mosaic-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-px bg-pitch/15"></section>
+    </main>
+
+  </div>
+
+  <!-- Minimalist Spec Modal -->
+  <dialog id="spec-modal" class="m-auto w-full max-w-xl bg-concrete text-pitch border border-pitch p-0 backdrop:bg-pitch/60">
+    <div class="grid grid-cols-1 sm:grid-cols-2">
+      <div class="aspect-[3/4] bg-stone">
+        <img id="m-img" src alt class="w-full h-full object-cover object-top">
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase text-slate">Spec Sheet</span>
+            <button type="button" onclick="document.getElementById(&#39;spec-modal&#39;).close()" aria-label="Close">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <h2 id="m-title" class="text-xl font-bold uppercase mt-3"></h2>
+          <p id="m-meta" class="font-mono text-xs text-slate mt-1"></p>
+          <p id="m-price" class="font-mono text-base font-bold text-crimson mt-3"></p>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase text-slate block mb-2">Size</span>
+          <div id="m-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||f6735f6b8c64cf99===../../images/womens_black_mini_dress.jpg|||4274521ad3efd1e1===../../images/womens_chocolate_formal_coord.jpg|||0336594daaa20ba0===../../images/mens_black_french_cuff.jpg|||080e52a2973d9766===../../images/womens_black_gold_coord.jpg|||8f93f30449d645f1===../../images/mens_white_maroon_shirt.jpg|||9aea011badae12be===../../images/womens_light_brown_vest.jpg|||3507aa851a3ea954===../../images/womens_khaki_lapel_top.jpg|||fe3466f465535d39===../../images/mens_chocolate_shirt.jpg|||0d799c1815586062===../../images/womens_grey_midi_dress.jpg">
+    const ARCHIVE = [
+      { title: 'Chocolate Blazer Dress', price: 4999, meta: 'Suiting · Midi', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS','S','M','L'] },
+      { title: 'Emerald French Cuff', price: 3999, meta: 'Egyptian Cotton', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38','40','42','44'] },
+      { title: 'Off-White Woollen Co-ord', price: 4999, meta: 'Woollen Blend', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS','S','M','L'] },
+      { title: 'Crimson Satin Midi', price: 4999, meta: 'Lustre Satin', tags: ['women','evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS','S','M','L'] },
+      { title: 'Midnight French Cuff', price: 3999, meta: 'Supima Cotton', tags: ['men','evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38','40','42','44'] },
+      { title: 'Black Full-Sleeve Mini', price: 4499, meta: 'Crepe Knit', tags: ['women','evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhN3QTKokcgQ87ajFi92X91H_LZWSO6BROVWMNf24O5W84vgmOJZ9VDEkq06XWyMzfh-SR-_POCJzSjRTO62qzF68JnZjJcJrQvLRvRuwUcyANEDgWJ1OeLzwjIJjsO-Q9zDhm-OeWt3iZegPGMkDs57xaA4iFbPUxOYx3Mu5fhDAcLXsZPLKS32VZDVJtsn9ycyufa5POCctGHbR-ar-UWdq-iXsoBWLfRWxNpv3OzNnizA6-Kp6ZHnRDd60FwJKX', sizes: ['XS','S','M','L'] },
+      { title: 'Chocolate Formal Co-ord', price: 4999, meta: 'Twill Suiting', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBuwyFKIR4zVPNiLDdWsOt4jvw-8O1lE2_BuI7O9zte0yvKhu8nAtFaI7hpA1ygoiFhpR1EErk7LMtWiVfq9uWYHeYd_w4-GI8quHs83Zvj2rOd4eIqbiOwHBrwd2IpW6MaZLMNruhsjUbFNU-6DCCGLkOkfGQxXDNpkdnKhd_YqWlEcubk_CKeUeTegnW42fGnudhuQn3jeMAu4_a5JW13SBgHVqg2F_0hbm7CP8aqNQzxOYzLFesyiaPQBDqtcW1hatIQ_wgE', sizes: ['XS','S','M','L'] },
+      { title: 'Jet Black French Cuff', price: 3999, meta: 'Stretch Cotton', tags: ['men','evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAo89hyflz88iQwCE1l22PS6Iq5QTCnARRXWEbbqX5xGEhl8SS7QC0dfihW8soZ-vBD7Gq033q8p8yiOO06qZpDEgYLO4vt0ZeyAvuK0gQTatUNFZMBsM3XeEK7ZWDaIrNs_8C1wdchGKHeL29QooEUz0C8JyTJpffM01-bS5tWiQiwl37PQa0eBcVlot2PAq8Ob3Pa20D5rh29FvBJZzHGmqvz01P7ixBzwC631Ttip1b09jlffRhsrd8D2EHIIw', sizes: ['38','40','42','44'] },
+      { title: 'Black & Gold Co-ord', price: 5499, meta: 'Fine Wool', tags: ['women','evening'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc', sizes: ['XS','S','M','L'] },
+      { title: 'White & Maroon Shirt', price: 3999, meta: 'Poplin Cotton', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrB54uTZYPfCy4AVVil1A5q_AXKIEqA2avn6hAcgJH31G5UhIzpa9-bV2DJgi1L1_-jQ95bGd-OAakzwPTL6nG5jpmJb6U-cuOS9NcYnGBB5wamaJiALqY2LvYzMds33eWhpnxhLswNwyi6CS2ykaIJ1JmKIdZifPxjugDsPeBjx8aShVf1swtVljSfqJt87R3CfFVFsC-gt6wASOwhyTVn8_hB5mvaBIGetxPv4kkW014RTMRf80ZlRcN3iAFs6_x4a', sizes: ['38','40','42','44'] },
+      { title: 'Camel Vest Coat', price: 3999, meta: 'Tailored Wool', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrCrFh-2f10aKcaMxNTsz826cJQn3rjq7ctu29ByyWZM3Fknig3FMtJ-FnUeQ6is_TOaL7oIoojBTbhVZ9fV9R-1oLuguSzxd_iKVE-DKgHVH5nsTQpsflIPAqLMyXLDZJ6doSGIFkXXkixiAiFUBBISDg5MUkDHqX2CHpkVGus2ozlul2yJp2sxTHKxmCLtwIMtt78ABzULA5sHkrdrVuv8u6Ysjn7vL1N3d3V6Y93UuMkqeh6LUkpyKZECiUd_qL2_', sizes: ['XS','S','M','L'] },
+      { title: 'Khaki Lapel Top', price: 3999, meta: 'Crisp Cotton', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrBLXCtTBlKhge8bawLGebuuVdoPdYzwLEwCbYUnYpowTdBDJccGYyMkiKz81D-yUXtYeX0M6K_8bxWSQEWrS5H_QHz9c9chnVgFszgMPMUwP8sNSEP3vhrQqtER_Zhy0c2ODWxhLfZwWW8WRBHytvoCeiiOUG3bFFTRFZt_JHBT55Yga5YW5K_Lx4xcejfjv1XMRJPvgNj6_l5FXZj94swRGwEmaWTEcfwvQdcFcQB2DxIbuOEj9v4rljF6rNmSNKo', sizes: ['XS','S','M','L'] },
+      { title: 'Chocolate Twill Shirt', price: 3999, meta: 'Twill Weave', tags: ['men'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy6G4n8KB0CsKnueE4LWLRYHtL8FXF_m6v9toSY_nhRvZnIJsVgRfUPbvVDKs3TzyE8FRRFWJm5l2eNSzfkBeLaXi0Dkc-IHSVNDS3dsgncduEDB4mjoKmgrSLmYcKeNUYybpm05N9TeMR1blPllUSSV-gR7k_qw5prF2lje7lD1XXN44W9DDKd1ZFT2jm79Pgehpti_r5JPTtcurvBWqVFgcdTWqeBhHVkD-Mag3zBkxGtOmntHkbElIqCEk', sizes: ['38','40','42','44'] },
+      { title: 'Heather Grey Midi', price: 4999, meta: 'Brushed Wool', tags: ['women'], img: 'https://lh3.googleusercontent.com/aida/ALJJyrDp-4Y_Xk_eQ715aGT9rwq0jwLKlJfjl0Ii3qACp0eKhZsh-m5gtmxEQtJtwa9IH1TaMfEIm8HEZFk0jfKuY7jqMIdrR5Gke4svuR0PechJ-Rb3SONhukwnVgwdto2lvvz_Ngt0Zl4WCFDy8L9YInGIQBiZ4VcUCZq-tySs-7Rq_J6MgUxpiiEEJMUQu_yKvDwrrti3EUygvw0lxuIIPcuT8oKEs3uYgREqFrBs-hYyqqmM343vszEf8OyGJoZOBQ', sizes: ['XS','S','M','L'] }
+    ];
+
+    let bag = 0;
+    function openSpec(idx) {
+      const item = ARCHIVE[idx];
+      document.getElementById('m-img').src = item.img;
+      document.getElementById('m-title').textContent = item.title;
+      document.getElementById('m-meta').textContent = item.meta;
+      document.getElementById('m-price').textContent = '₹' + item.price.toLocaleString('en-IN');
+      document.getElementById('m-sizes').innerHTML = item.sizes.map(s => `
+        <button type="button" onclick="bag++; document.getElementById('bag-count').textContent = String(bag).padStart(2,'0'); document.getElementById('spec-modal').close();" class="px-3.5 py-2 border border-pitch font-mono text-xs hover:bg-pitch hover:text-concrete">${s}</button>
+      `).join('');
+      document.getElementById('spec-modal').showModal();
+    }
+
+    function filterMosaic(tag) {
+      const items = tag === 'all' ? ARCHIVE : ARCHIVE.filter(i => i.tags.includes(tag));
+      document.getElementById('mosaic-grid').innerHTML = items.map(item => {
+        const idx = ARCHIVE.indexOf(item);
+        return `
+          <button type="button" onclick="openSpec(${idx})" class="bg-concrete text-left group relative overflow-hidden">
+            <div class="aspect-[3/4] w-full bg-stone overflow-hidden">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2 bg-concrete">
+              <span class="text-xs font-semibold uppercase tracking-wide">${item.title}</span>
+              <span class="font-mono text-xs text-slate">₹${item.price.toLocaleString('en-IN')}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+    filterMosaic('all');
+  </script>
+
+
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Full-Viewport Chapter Deck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#121110',
+            ivory: '#F8F5F0',
+            mist: '#C8C1B7',
+            amber: '#D4A359',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@400;500;600&amp;family=Space+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-void text-ivory font-sans antialiased">
+
+  <!-- Full-Viewport Interactive Lookbook Stage (No Long Page Scroll) -->
+  <div class="min-h-[1024px] relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Full-Bleed Background Campaign / Chapter Photo -->
+    <img id="stage-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrAAzCPYBysCcIB1pEXKDGTjoDRdw1kKhouFfVIIR4_BRYr_FSBsVYJ02DApsuyDgfIef0AKlIxnEpd3OufwrPKM9CBFAQ4YV41KuqVKtZy_lXH_dlUtOsCywLUc2GsxTBpHpYyiP3Wwe1BpCuwzioHWDOnK1SMTTkr1q-Zw_UWdfpExLgb1-ZPrM8K5Kke6eeInRrsJAj3hEFzzOqWgtFZv3vAbccyTndtnUZ155CrHa9YcdOC7rhX6miz3QSuGjw" alt="AviEvie Chapter" class="absolute inset-0 w-full h-full object-cover object-center opacity-80 transition-opacity duration-500">
+    <div class="absolute inset-0 bg-gradient-to-r from-void/90 via-void/35 to-void/70"></div>
+
+    <!-- Top Floating Bar -->
+    <header class="relative z-20 px-8 md:px-14 pt-8 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#" class="font-serif text-3xl tracking-widest uppercase text-ivory">AviEvie</a>
+        <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-mist">Autumn / Winter Lookbook</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span class="hidden sm:inline font-mono text-[11px] text-mist">IN · INR ₹</span>
+        <button type="button" id="bag-btn" class="px-5 py-2.5 bg-ivory text-void text-xs font-semibold uppercase tracking-widest hover:bg-amber transition-colors">
+          Bag (<span id="bag-count">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- Center-Stage Active Chapter Content -->
+    <main class="relative z-20 px-8 md:px-14 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-6 flex flex-col gap-5">
+        <span id="stage-eyebrow" class="font-mono text-xs uppercase tracking-widest text-amber">Chapter 01 / The Capsule</span>
+        <h1 id="stage-title" class="font-serif text-5xl md:text-7xl leading-none text-ivory text-balance">
+          Tailored in India. <br><em class="italic">Worn Everywhere.</em>
+        </h1>
+        <p id="stage-desc" class="text-sm text-mist max-w-md leading-relaxed text-pretty">
+          An off-white woollen vest co-ord paired beside midnight blue Supima French-cuff shirting—crafted in small batches without excess.
+        </p>
+      </div>
+
+      <!-- Floating Piece Acquisition Card (Bottom-Right) -->
+      <div class="lg:col-span-4 lg:col-start-9 bg-void/90 border border-ivory/20 p-6 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-mist">Featured Piece</span>
+            <h2 id="card-name" class="font-serif text-xl text-ivory mt-1">Off-White Woollen Co-ord</h2>
+          </div>
+          <span id="card-price" class="font-mono text-sm text-amber shrink-0">₹4,999</span>
+        </div>
+
+        <p id="card-fabric" class="text-xs text-mist">Fine Woollen Blend · Tailored Wide-Leg</p>
+
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-mist block mb-2">Quick Select Size</span>
+          <div id="card-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Interactive Chapter Switcher Bar -->
+    <footer class="relative z-20 border-t border-ivory/20 bg-void/85 px-8 md:px-14 py-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button type="button" onclick="setChapter(0)" class="chapter-btn text-left border-t-2 border-amber pt-2 text-ivory">
+          <span class="font-mono text-[10px] uppercase text-amber block">01</span>
+          <span class="font-serif text-lg">Woollen Co-ords</span>
+        </button>
+        <button type="button" onclick="setChapter(1)" class="chapter-btn text-left border-t-2 border-transparent pt-2 text-mist hover:text-ivory">
+          <span class="font-mono text-[10px] uppercase block">02</span>
+          <span class="font-serif text-lg">Evening Satin</span>
+        </button>
+        <button type="button" onclick="setChapter(2)" class="chapter-btn text-left border-t-2 border-transparent pt-2 text-mist hover:text-ivory">
+          <span class="font-mono text-[10px] uppercase block">03</span>
+          <span class="font-serif text-lg">French-Cuff Shirting</span>
+        </button>
+        <button type="button" onclick="setChapter(3)" class="chapter-btn text-left border-t-2 border-transparent pt-2 text-mist hover:text-ivory">
+          <span class="font-mono text-[10px] uppercase block">04</span>
+          <span class="font-serif text-lg">Festive Embroidery</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="9f0d34bd38cfb076===../../images/avievie_hero_campaign.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg">
+    const CHAPTERS = [
+      {
+        eyebrow: 'Chapter 01 / The Capsule',
+        title: 'Tailored in India.<br><em class="italic">Worn Everywhere.</em>',
+        desc: 'An off-white woollen vest co-ord paired beside midnight blue Supima French-cuff shirting—crafted in small batches without excess.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAAzCPYBysCcIB1pEXKDGTjoDRdw1kKhouFfVIIR4_BRYr_FSBsVYJ02DApsuyDgfIef0AKlIxnEpd3OufwrPKM9CBFAQ4YV41KuqVKtZy_lXH_dlUtOsCywLUc2GsxTBpHpYyiP3Wwe1BpCuwzioHWDOnK1SMTTkr1q-Zw_UWdfpExLgb1-ZPrM8K5Kke6eeInRrsJAj3hEFzzOqWgtFZv3vAbccyTndtnUZ155CrHa9YcdOC7rhX6miz3QSuGjw',
+        name: 'Off-White Woollen Co-ord',
+        price: 4999,
+        fabric: 'Fine Woollen Blend · Tailored Wide-Leg',
+        sizes: ['XS','S','M','L','XL']
+      },
+      {
+        eyebrow: 'Chapter 02 / Evening',
+        title: 'Fluid Crimson,<br><em class="italic">Draped by Hand.</em>',
+        desc: 'Lustre satin midi dresses and structured blazer silhouettes designed to move effortlessly from gallery openings to late dinners.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk',
+        name: 'Crimson Draped Satin Midi',
+        price: 4999,
+        fabric: 'Lustre Satin · Asymmetric Neckline',
+        sizes: ['XS','S','M','L']
+      },
+      {
+        eyebrow: 'Chapter 03 / Menswear',
+        title: 'Egyptian Cotton,<br><em class="italic">Double-Folded.</em>',
+        desc: 'Breathable long-staple cotton formal shirts with crisp contrasting French cuffs, cut for sharp executive presence.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY',
+        name: 'Emerald French Cuff Shirt',
+        price: 3999,
+        fabric: 'Egyptian Cotton · Contrast White Cuff',
+        sizes: ['38','40','42','44']
+      },
+      {
+        eyebrow: 'Chapter 04 / Festive',
+        title: 'Heritage Craft,<br><em class="italic">Lighter Spirit.</em>',
+        desc: 'Blush silk-blend lehenga cholis with delicate mirror and thread work—modern Indian occasionwear without the weight.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw',
+        name: 'Embroidered Lehenga Choli',
+        price: 8999,
+        fabric: 'Silk Blend · Mirror & Thread Work',
+        sizes: ['XS','S','M','L']
+      }
+    ];
+
+    let bag = 0;
+    function setChapter(idx) {
+      const c = CHAPTERS[idx];
+      document.getElementById('stage-bg').src = c.img;
+      document.getElementById('stage-eyebrow').textContent = c.eyebrow;
+      document.getElementById('stage-title').innerHTML = c.title;
+      document.getElementById('stage-desc').textContent = c.desc;
+      document.getElementById('card-name').textContent = c.name;
+      document.getElementById('card-price').textContent = '₹' + c.price.toLocaleString('en-IN');
+      document.getElementById('card-fabric').textContent = c.fabric;
+      document.getElementById('card-sizes').innerHTML = c.sizes.map(s => `
+        <button type="button" onclick="bag++; document.getElementById('bag-count').textContent = bag;" class="px-3.5 py-1.5 border border-ivory/30 font-mono text-xs text-ivory hover:bg-ivory hover:text-void transition-colors">${s}</button>
+      `).join('');
+
+      document.querySelectorAll('.chapter-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.classList.add('border-amber', 'text-ivory');
+          b.classList.remove('border-transparent', 'text-mist');
+        } else {
+          b.classList.remove('border-amber', 'text-ivory');
+          b.classList.add('border-transparent', 'text-mist');
+        }
+      });
+    }
+    setChapter(0);
+  </script>
+
+
+</body></html>

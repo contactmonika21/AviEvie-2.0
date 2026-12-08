@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Heritage Forest Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#13261E',
+            pine: '#1D382D',
+            parchment: '#F7F3EA',
+            cream: '#EFE9DC',
+            gold: '#785B26',
+            sage: '#4A5950',
+            ink: '#1A1D1B',
+          },
+          fontFamily: {
+            serif: ['"Libre Baskerville"', 'Georgia', 'serif'],
+            sans: ['"Work Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-parchment text-ink font-sans antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Heritage Top Bar -->
+    <div class="bg-forest text-parchment text-center py-2 px-4 text-[11px] uppercase tracking-widest">
+      Complimentary Express Delivery Across India · Small-Batch Atelier Tailoring
+    </div>
+
+    <!-- Centered Crest Header -->
+    <header class="bg-parchment border-b border-cream sticky top-0 z-30">
+      <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 grid grid-cols-3 items-center">
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-ink">
+          <a href="#triptych" class="hover:text-forest">The House</a>
+          <a href="#lookbook" class="hover:text-forest">Women</a>
+          <a href="#lookbook" class="hover:text-forest">Men</a>
+        </nav>
+        <div class="md:hidden"></div>
+
+        <a href="#" class="justify-self-center text-center">
+          <span class="font-serif text-2xl tracking-widest uppercase text-forest block">AviEvie</span>
+          <span class="text-[10px] uppercase tracking-widest text-gold block">Est. India</span>
+        </a>
+
+        <div class="justify-self-end flex items-center gap-6 text-xs uppercase tracking-widest">
+          <span class="hidden sm:inline text-sage">INR ₹</span>
+          <button type="button" id="bag-trigger" class="inline-flex items-center gap-2 px-4 py-2 bg-forest text-parchment hover:bg-pine transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shopping_bag</span>
+            <span>Bag (<span id="bag-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Three-Panel Triptych Hero -->
+      <section id="triptych" class="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+          <div class="md:col-span-3 aspect-[3/4] bg-cream overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrFh-2f10aKcaMxNTsz826cJQn3rjq7ctu29ByyWZM3Fknig3FMtJ-FnUeQ6is_TOaL7oIoojBTbhVZ9fV9R-1oLuguSzxd_iKVE-DKgHVH5nsTQpsflIPAqLMyXLDZJ6doSGIFkXXkixiAiFUBBISDg5MUkDHqX2CHpkVGus2ozlul2yJp2sxTHKxmCLtwIMtt78ABzULA5sHkrdrVuv8u6Ysjn7vL1N3d3V6Y93UuMkqeh6LUkpyKZECiUd_qL2_" alt="Camel Vest Coat" class="w-full h-full object-cover object-top">
+          </div>
+
+          <div class="md:col-span-6 relative bg-forest overflow-hidden flex items-end min-h-[420px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAzCPYBysCcIB1pEXKDGTjoDRdw1kKhouFfVIIR4_BRYr_FSBsVYJ02DApsuyDgfIef0AKlIxnEpd3OufwrPKM9CBFAQ4YV41KuqVKtZy_lXH_dlUtOsCywLUc2GsxTBpHpYyiP3Wwe1BpCuwzioHWDOnK1SMTTkr1q-Zw_UWdfpExLgb1-ZPrM8K5Kke6eeInRrsJAj3hEFzzOqWgtFZv3vAbccyTndtnUZ155CrHa9YcdOC7rhX6miz3QSuGjw" alt="AviEvie Heritage Campaign" class="absolute inset-0 w-full h-full object-cover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/35 to-transparent"></div>
+            <div class="relative z-10 p-8 md:p-10 w-full text-center">
+              <p class="text-[11px] uppercase tracking-widest text-gold mb-2">Autumn / Winter Salon</p>
+              <h1 class="font-serif text-3xl md:text-5xl text-parchment leading-tight text-balance">
+                Enduring Tailoring, <em class="italic">Crafted with Soul.</em>
+              </h1>
+              <a href="#lookbook" class="inline-block mt-6 px-7 py-3 bg-parchment text-forest text-xs font-semibold uppercase tracking-widest hover:bg-gold hover:text-parchment transition-colors">
+                Explore the Salon
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 aspect-[3/4] bg-cream overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY" alt="Emerald French Cuff Shirt" class="w-full h-full object-cover object-top">
+          </div>
+        </div>
+      </section>
+
+      <!-- Heritage Editorial 2-Column Lookbook Pairs -->
+      <section id="lookbook" class="max-w-[1440px] mx-auto px-6 md:px-12 py-16 border-t border-cream">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold font-medium">Curated Wardrobe</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-forest mt-1">Womenswear &amp; French-Cuff Shirting</h2>
+          </div>
+          <div class="flex gap-6 text-xs uppercase tracking-widest">
+            <button type="button" onclick="renderPairs(&#39;all&#39;)" class="text-forest border-b border-forest pb-1">All (12)</button>
+            <button type="button" onclick="renderPairs(&#39;women&#39;)" class="text-sage hover:text-forest pb-1">Women (7)</button>
+            <button type="button" onclick="renderPairs(&#39;men&#39;)" class="text-sage hover:text-forest pb-1">Men (5)</button>
+          </div>
+        </div>
+
+        <div id="pairs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16"></div>
+      </section>
+
+      <!-- Craftsmanship Banner -->
+      <section class="bg-forest text-parchment py-20 px-6 md:px-12">
+        <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-6">
+          <span class="text-xs uppercase tracking-widest text-gold">The AviEvie Standard</span>
+          <h2 class="font-serif text-3xl md:text-4xl leading-snug text-balance">
+            “Not made of fabric alone, but of intention, emotion, and the timeless beauty of being yourself.”
+          </h2>
+          <p class="text-sm text-cream max-w-xl leading-relaxed text-pretty">
+            Every shirt and tailored dress is cut in small runs from Egyptian cotton, Supima cotton, and fine woollen blends—priced honestly without middleman markups.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-cream border-t border-parchment py-10 px-6 md:px-12">
+      <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage">
+        <span class="font-serif text-lg uppercase tracking-widest text-forest">AviEvie</span>
+        <span>Greater Noida Atelier · Made in India</span>
+        <span>© 2026 AviEvie Luxe</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Side Drawer -->
+  <dialog id="atelier-drawer" class="m-0 ml-auto h-full max-h-full w-full max-w-md bg-parchment text-ink border-l border-cream p-0 backdrop:bg-forest/50">
+    <div class="h-full flex flex-col justify-between p-8">
+      <div>
+        <div class="flex items-center justify-between border-b border-cream pb-4 mb-6">
+          <span class="text-xs uppercase tracking-widest text-forest font-semibold">Atelier Selection</span>
+          <button type="button" onclick="document.getElementById(&#39;atelier-drawer&#39;).close()" aria-label="Close">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="aspect-[3/4] bg-cream overflow-hidden mb-6">
+          <img id="d-img" src alt class="w-full h-full object-cover object-top">
+        </div>
+        <h3 id="d-title" class="font-serif text-2xl text-forest"></h3>
+        <p id="d-meta" class="text-xs text-sage mt-1"></p>
+        <p id="d-price" class="text-sm font-medium text-gold mt-2"></p>
+      </div>
+      <div class="pt-6 border-t border-cream">
+        <p class="text-xs uppercase tracking-widest text-sage mb-3">Select Size</p>
+        <div id="d-sizes" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg|||8f93f30449d645f1===../../images/mens_white_maroon_shirt.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||0336594daaa20ba0===../../images/mens_black_french_cuff.jpg|||4274521ad3efd1e1===../../images/womens_chocolate_formal_coord.jpg|||fe3466f465535d39===../../images/mens_chocolate_shirt.jpg|||080e52a2973d9766===../../images/womens_black_gold_coord.jpg|||0d799c1815586062===../../images/womens_grey_midi_dress.jpg">
+    const LOOKS = [
+      { title: 'Chocolate Blazer Pleated Dress', price: 4999, fabric: 'Structured Suiting', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Emerald French Cuff Shirt', price: 3999, fabric: 'Egyptian Cotton', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38','40','42','44'] },
+      { title: 'Off-White Woollen Co-ord Set', price: 4999, fabric: 'Fine Woollen Blend', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS','S','M','L','XL'] },
+      { title: 'Midnight Blue French Cuff Shirt', price: 3999, fabric: 'Supima Cotton', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38','40','42','44'] },
+      { title: 'Embroidered Lehenga Choli', price: 8999, fabric: 'Silk Blend & Mirrorwork', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw', sizes: ['XS','S','M','L'] },
+      { title: 'White & Maroon Contrast Shirt', price: 3999, fabric: 'Poplin Cotton', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB54uTZYPfCy4AVVil1A5q_AXKIEqA2avn6hAcgJH31G5UhIzpa9-bV2DJgi1L1_-jQ95bGd-OAakzwPTL6nG5jpmJb6U-cuOS9NcYnGBB5wamaJiALqY2LvYzMds33eWhpnxhLswNwyi6CS2ykaIJ1JmKIdZifPxjugDsPeBjx8aShVf1swtVljSfqJt87R3CfFVFsC-gt6wASOwhyTVn8_hB5mvaBIGetxPv4kkW014RTMRf80ZlRcN3iAFs6_x4a', sizes: ['38','40','42','44'] },
+      { title: 'Crimson Draped Satin Midi', price: 4999, fabric: 'Lustre Satin', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS','S','M','L'] },
+      { title: 'Jet Black French Cuff Shirt', price: 3999, fabric: 'Stretch Cotton', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAo89hyflz88iQwCE1l22PS6Iq5QTCnARRXWEbbqX5xGEhl8SS7QC0dfihW8soZ-vBD7Gq033q8p8yiOO06qZpDEgYLO4vt0ZeyAvuK0gQTatUNFZMBsM3XeEK7ZWDaIrNs_8C1wdchGKHeL29QooEUz0C8JyTJpffM01-bS5tWiQiwl37PQa0eBcVlot2PAq8Ob3Pa20D5rh29FvBJZzHGmqvz01P7ixBzwC631Ttip1b09jlffRhsrd8D2EHIIw', sizes: ['38','40','42','44'] },
+      { title: 'Chocolate Formal Co-ord Set', price: 4999, fabric: 'Twill Suiting', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBuwyFKIR4zVPNiLDdWsOt4jvw-8O1lE2_BuI7O9zte0yvKhu8nAtFaI7hpA1ygoiFhpR1EErk7LMtWiVfq9uWYHeYd_w4-GI8quHs83Zvj2rOd4eIqbiOwHBrwd2IpW6MaZLMNruhsjUbFNU-6DCCGLkOkfGQxXDNpkdnKhd_YqWlEcubk_CKeUeTegnW42fGnudhuQn3jeMAu4_a5JW13SBgHVqg2F_0hbm7CP8aqNQzxOYzLFesyiaPQBDqtcW1hatIQ_wgE', sizes: ['XS','S','M','L'] },
+      { title: 'Chocolate Slim Fit Shirt', price: 3999, fabric: 'Twill Weave', cat: 'men', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy6G4n8KB0CsKnueE4LWLRYHtL8FXF_m6v9toSY_nhRvZnIJsVgRfUPbvVDKs3TzyE8FRRFWJm5l2eNSzfkBeLaXi0Dkc-IHSVNDS3dsgncduEDB4mjoKmgrSLmYcKeNUYybpm05N9TeMR1blPllUSSV-gR7k_qw5prF2lje7lD1XXN44W9DDKd1ZFT2jm79Pgehpti_r5JPTtcurvBWqVFgcdTWqeBhHVkD-Mag3zBkxGtOmntHkbElIqCEk', sizes: ['38','40','42','44'] },
+      { title: 'Black & Gold Woollen Co-ord', price: 5499, fabric: 'Fine Wool', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc', sizes: ['XS','S','M','L'] },
+      { title: 'Heather Grey Woollen Midi', price: 4999, fabric: 'Brushed Wool', cat: 'women', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDp-4Y_Xk_eQ715aGT9rwq0jwLKlJfjl0Ii3qACp0eKhZsh-m5gtmxEQtJtwa9IH1TaMfEIm8HEZFk0jfKuY7jqMIdrR5Gke4svuR0PechJ-Rb3SONhukwnVgwdto2lvvz_Ngt0Zl4WCFDy8L9YInGIQBiZ4VcUCZq-tySs-7Rq_J6MgUxpiiEEJMUQu_yKvDwrrti3EUygvw0lxuIIPcuT8oKEs3uYgREqFrBs-hYyqqmM343vszEf8OyGJoZOBQ', sizes: ['XS','S','M','L'] }
+    ];
+
+    let count = 0;
+    function openDrawer(idx) {
+      const item = LOOKS[idx];
+      document.getElementById('d-img').src = item.img;
+      document.getElementById('d-title').textContent = item.title;
+      document.getElementById('d-meta').textContent = item.fabric;
+      document.getElementById('d-price').textContent = '₹' + item.price.toLocaleString('en-IN');
+      document.getElementById('d-sizes').innerHTML = item.sizes.map(s => `
+        <button type="button" onclick="count++; document.getElementById('bag-count').textContent = count; document.getElementById('atelier-drawer').close();" class="px-4 py-2 border border-forest text-xs text-forest hover:bg-forest hover:text-parchment transition-colors">${s}</button>
+      `).join('');
+      document.getElementById('atelier-drawer').showModal();
+    }
+
+    function renderPairs(cat) {
+      const filtered = cat === 'all' ? LOOKS : LOOKS.filter(l => l.cat === cat);
+      document.getElementById('pairs-grid').innerHTML = filtered.map(item => {
+        const idx = LOOKS.indexOf(item);
+        return `
+          <article class="flex flex-col gap-4 group">
+            <div class="aspect-[4/5] bg-cream overflow-hidden">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500" />
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b border-cream pb-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-gold block">${item.fabric}</span>
+                <h3 class="font-serif text-xl text-forest mt-0.5">${item.title}</h3>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <span class="text-sm font-medium text-ink">₹${item.price.toLocaleString('en-IN')}</span>
+                <button type="button" onclick="openDrawer(${idx})" class="px-4 py-2 border border-forest text-[11px] uppercase tracking-widest text-forest hover:bg-forest hover:text-parchment transition-colors">Acquire</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    renderPairs('all');
+  </script>
+
+
+</body></html>

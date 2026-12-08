@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Editorial Broadsheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            newsprint: '#F3EFE7',
+            ink: '#151412',
+            graphite: '#524E48',
+            rule: '#151412',
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-newsprint text-ink font-serif antialiased">
+
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-4 md:px-10 py-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Broadsheet Newspaper Masthead -->
+    <header class="border-y-2 border-rule py-4 mb-6">
+      <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-graphite mb-3 border-b border-rule/30 pb-2">
+        <span>Vol. II · No. 04 · Greater Noida &amp; New Delhi</span>
+        <span>The Indian Tailoring Gazette</span>
+        <span>Bag (<span id="bag-count">0</span>) · INR ₹</span>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h1 class="text-5xl md:text-7xl font-normal tracking-tight uppercase leading-none">THE AVIEVIE PRESS</h1>
+        <p class="font-sans text-xs uppercase tracking-widest text-graphite">Edition: Autumn / Winter · Womenswear &amp; French-Cuff Shirting</p>
+      </div>
+    </header>
+
+    <!-- Ruled Multi-Column Editorial Broadsheet (No Cards, No Hero Banner) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-rule pb-10">
+
+      <!-- Column 1-4: Lead Feature Story + Fig 01 -->
+      <article class="lg:col-span-4 lg:pr-8 lg:border-r border-rule/40 flex flex-col gap-6 pb-8 lg:pb-0">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-graphite">Lead Dispatch · Tailoring</span>
+          <h2 class="text-3xl leading-tight mt-2">Why the Woollen Co-ord Replaced the Rigid Suit</h2>
+          <p class="text-base text-graphite leading-relaxed mt-3">
+            Across Indian boardrooms and evening galleries, structured woollen co-ord sets and pleated blazer dresses are quietly replacing stiff two-piece suiting. Cut with generous drape and breathable natural linings, AviEvie’s latest release prioritizes movement without losing architectural line.
+          </p>
+        </div>
+
+        <figure class="border-t border-rule/40 pt-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06" alt="Fig 01 Chocolate Blazer Pleated Dress" class="w-full aspect-[3/4] object-cover object-top">
+          <figcaption class="mt-3 flex items-baseline justify-between gap-2 font-mono text-[11px]">
+            <span>Fig. 01 — Chocolate Blazer Pleated Dress</span>
+            <button type="button" onclick="acquire(&#39;Chocolate Blazer Pleated Dress&#39;, 4999)" class="underline hover:text-graphite">Acquire ₹4,999</button>
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Column 5-8: Center Spread Fig 02 + Pull Quote + Fig 03 -->
+      <article class="lg:col-span-4 lg:px-8 lg:border-r border-rule/40 flex flex-col justify-between gap-6 py-8 lg:py-0 border-t lg:border-t-0 border-rule/40">
+        <figure>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY" alt="Fig 02 Emerald French Cuff Shirt" class="w-full aspect-[3/4] object-cover object-top">
+          <figcaption class="mt-3 flex items-baseline justify-between gap-2 font-mono text-[11px]">
+            <span>Fig. 02 — Emerald French Cuff Shirt</span>
+            <button type="button" onclick="acquire(&#39;Emerald French Cuff Shirt&#39;, 3999)" class="underline hover:text-graphite">Acquire ₹3,999</button>
+          </figcaption>
+        </figure>
+
+        <blockquote class="border-y border-rule py-5 text-2xl italic leading-snug text-center">
+          “Elegance is rarely loud; it lives in the fold of a French cuff and the fall of unhurried cloth.”
+        </blockquote>
+
+        <div class="grid grid-cols-2 gap-4">
+          <figure>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg" alt="Fig 03 Midnight Blue Shirt" class="w-full aspect-[3/4] object-cover object-top">
+            <figcaption class="mt-2 font-mono text-[10px]">
+              Fig. 03 — Midnight Cuff · <button type="button" onclick="acquire(&#39;Midnight Blue Shirt&#39;, 3999)" class="underline">₹3,999</button>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB54uTZYPfCy4AVVil1A5q_AXKIEqA2avn6hAcgJH31G5UhIzpa9-bV2DJgi1L1_-jQ95bGd-OAakzwPTL6nG5jpmJb6U-cuOS9NcYnGBB5wamaJiALqY2LvYzMds33eWhpnxhLswNwyi6CS2ykaIJ1JmKIdZifPxjugDsPeBjx8aShVf1swtVljSfqJt87R3CfFVFsC-gt6wASOwhyTVn8_hB5mvaBIGetxPv4kkW014RTMRf80ZlRcN3iAFs6_x4a" alt="Fig 04 White &amp; Maroon Shirt" class="w-full aspect-[3/4] object-cover object-top">
+            <figcaption class="mt-2 font-mono text-[10px]">
+              Fig. 04 — Maroon Trim · <button type="button" onclick="acquire(&#39;White &amp; Maroon Shirt&#39;, 3999)" class="underline">₹3,999</button>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Column 9-12: Right Dispatch + Price Ledger + Fig 05 -->
+      <aside class="lg:col-span-4 lg:pl-8 flex flex-col justify-between gap-6 pt-8 lg:pt-0 border-t lg:border-t-0 border-rule/40">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-graphite">Evening &amp; Festive Notes</span>
+          <h2 class="text-3xl leading-tight mt-2">Satin, Silk &amp; Mirrorwork</h2>
+          <p class="text-base text-graphite leading-relaxed mt-3">
+            For evening celebrations, AviEvie pairs draped crimson satin with hand-finished blush silk-blend lehengas—offering transparent small-batch pricing directly from the atelier.
+          </p>
+        </div>
+
+        <figure>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw" alt="Fig 05 Embroidered Lehenga" class="w-full aspect-[3/4] object-cover object-top">
+          <figcaption class="mt-3 flex items-baseline justify-between gap-2 font-mono text-[11px]">
+            <span>Fig. 05 — Blush Embroidered Lehenga</span>
+            <button type="button" onclick="acquire(&#39;Embroidered Lehenga Choli&#39;, 8999)" class="underline hover:text-graphite">Acquire ₹8,999</button>
+          </figcaption>
+        </figure>
+
+        <!-- Classifieds-Style Garment Ledger -->
+        <div class="border-t border-rule pt-4">
+          <h3 class="font-mono text-[11px] uppercase tracking-widest mb-3">Atelier Classifieds · Quick Acquire</h3>
+          <div class="divide-y divide-rule/30 font-mono text-xs">
+            <div class="py-2 flex justify-between">
+              <span>06. Off-White Woollen Co-ord</span>
+              <button type="button" onclick="acquire(&#39;Off-White Woollen Co-ord&#39;, 4999)" class="underline">₹4,999</button>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>07. Crimson Draped Satin Midi</span>
+              <button type="button" onclick="acquire(&#39;Crimson Draped Satin Midi&#39;, 4999)" class="underline">₹4,999</button>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>08. Black &amp; Gold Woollen Co-ord</span>
+              <button type="button" onclick="acquire(&#39;Black &amp; Gold Woollen Co-ord&#39;, 5499)" class="underline">₹5,499</button>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span>09. Jet Black French Cuff Shirt</span>
+              <button type="button" onclick="acquire(&#39;Jet Black French Cuff Shirt&#39;, 3999)" class="underline">₹3,999</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <footer class="pt-4 flex flex-col sm:flex-row items-center justify-between font-mono text-[11px] text-graphite gap-2">
+      <span>Published by AviEvie Luxe · Greater Noida</span>
+      <span id="toast-msg" class="text-ink font-medium"></span>
+      <span>© 2026 All Rights Reserved</span>
+    </footer>
+
+  </div>
+
+  <script>
+    let bag = 0;
+    function acquire(name, price) {
+      bag++;
+      document.getElementById('bag-count').textContent = bag;
+      document.getElementById('toast-msg').textContent = `Added "${name}" (₹${price.toLocaleString('en-IN')}) to Bag`;
+    }
+  </script>
+
+
+</body></html>

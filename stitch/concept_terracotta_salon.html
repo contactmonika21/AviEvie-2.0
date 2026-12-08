@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AviEvie — Warm Terracotta Salon</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sandstone: '#FBF6F0',
+            blushclay: '#F2E5DA',
+            terracotta: '#8C3B2B',
+            bark: '#2D1E18',
+            clay: '#7A6359',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-sandstone text-bark font-sans antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Warm Sunlit Header -->
+    <header class="max-w-[1440px] mx-auto w-full px-6 md:px-14 h-20 flex items-center justify-between">
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest text-clay">
+        <a href="#occasions" class="hover:text-terracotta">Occasions</a>
+        <a href="#capsule" class="hover:text-terracotta">Capsule</a>
+        <a href="#atelier-note" class="hover:text-terracotta">Our Story</a>
+      </nav>
+
+      <a href="#" class="font-serif text-3xl tracking-wide text-bark">AviEvie</a>
+
+      <button type="button" id="salon-bag-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta text-sandstone text-xs uppercase tracking-widest hover:bg-bark transition-colors">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">shopping_bag</span>
+        <span>Bag (<span id="bag-count">0</span>)</span>
+      </button>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Arch-Masked Colonnade Hero -->
+      <section class="max-w-[1440px] mx-auto px-6 md:px-14 pt-8 pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span class="text-xs uppercase tracking-widest text-terracotta font-medium">Resort &amp; Festive Salon · India</span>
+            <h1 class="font-serif text-5xl md:text-7xl leading-none text-bark text-balance">
+              Dressed in <em class="italic text-terracotta">Warmth</em>, Tailored for Celebration.
+            </h1>
+            <p class="text-base text-clay leading-relaxed max-w-md text-pretty">
+              From sunlit boardroom co-ords to hand-embroidered evening lehengas and crisp French-cuff shirting—designed to feel effortless on the skin.
+            </p>
+            <div class="flex items-center gap-6 pt-2">
+              <a href="#occasions" class="px-7 py-3.5 rounded-full bg-bark text-sandstone text-xs uppercase tracking-widest hover:bg-terracotta transition-colors">
+                Explore Occasions
+              </a>
+              <a href="#capsule" class="text-xs uppercase tracking-widest text-bark border-b border-bark pb-1 hover:text-terracotta hover:border-terracotta">
+                Shop All Pieces
+              </a>
+            </div>
+          </div>
+
+          <!-- Twin Sandstone Arch Frames -->
+          <div class="lg:col-span-7 grid grid-cols-2 gap-6 items-end">
+            <div class="aspect-[3/4] rounded-t-full overflow-hidden bg-blushclay">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw" alt="Blush Embroidered Lehenga Choli" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="aspect-[3/4] rounded-t-full overflow-hidden bg-blushclay mb-8">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk" alt="Crimson Satin Midi Dress" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Occasion-Led Magazine Chapters -->
+      <section id="occasions" class="bg-blushclay py-20 px-6 md:px-14">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="text-center max-w-xl mx-auto mb-16">
+            <span class="text-xs uppercase tracking-widest text-terracotta">Curated by Moment</span>
+            <h2 class="font-serif text-4xl md:text-5xl text-bark mt-2">Three Occasion Edits</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="w-full aspect-[3/4] rounded-t-full overflow-hidden bg-sandstone">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw" alt="Boardroom Edit" class="w-full h-full object-cover object-top">
+              </div>
+              <h3 class="font-serif text-2xl text-bark mt-2">I. The Daylight Tailoring</h3>
+              <p class="text-sm text-clay max-w-xs">Off-white woollen co-ords and crisp khaki lapel tops for effortless daytime poise.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="w-full aspect-[3/4] rounded-t-full overflow-hidden bg-sandstone">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB54uTZYPfCy4AVVil1A5q_AXKIEqA2avn6hAcgJH31G5UhIzpa9-bV2DJgi1L1_-jQ95bGd-OAakzwPTL6nG5jpmJb6U-cuOS9NcYnGBB5wamaJiALqY2LvYzMds33eWhpnxhLswNwyi6CS2ykaIJ1JmKIdZifPxjugDsPeBjx8aShVf1swtVljSfqJt87R3CfFVFsC-gt6wASOwhyTVn8_hB5mvaBIGetxPv4kkW014RTMRf80ZlRcN3iAFs6_x4a" alt="Gentleman&#39;s Edit" class="w-full h-full object-cover object-top">
+              </div>
+              <h3 class="font-serif text-2xl text-bark mt-2">II. The Gentleman’s Cuff</h3>
+              <p class="text-sm text-clay max-w-xs">Egyptian cotton formal shirts with contrasting French cuffs in emerald, maroon, and midnight.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-4">
+              <div class="w-full aspect-[3/4] rounded-t-full overflow-hidden bg-sandstone">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc" alt="Evening Edit" class="w-full h-full object-cover object-top">
+              </div>
+              <h3 class="font-serif text-2xl text-bark mt-2">III. Golden Hour &amp; Evening</h3>
+              <p class="text-sm text-clay max-w-xs">Black &amp; gold woollen sets, draped crimson satin, and embroidered festive silhouettes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capsule Collection Grid -->
+      <section id="capsule" class="max-w-[1440px] mx-auto px-6 md:px-14 py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-terracotta">Small-Batch Salon</span>
+            <h2 class="font-serif text-4xl md:text-5xl text-bark mt-1">Shop the Capsule</h2>
+          </div>
+          <p class="text-sm text-clay">Select any piece to choose your size.</p>
+        </div>
+
+        <div id="salon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+      </section>
+
+    </main>
+
+    <footer id="atelier-note" class="bg-bark text-sandstone py-12 px-6 md:px-14">
+      <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <span class="font-serif text-2xl">AviEvie</span>
+        <span class="text-blushclay">Made in India · Designed for the World</span>
+        <span>© 2026 AviEvie Luxe</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Salon Quick-Add Modal -->
+  <dialog id="salon-modal" class="m-auto w-full max-w-xl bg-sandstone text-bark p-0 backdrop:bg-bark/50">
+    <div class="grid grid-cols-1 sm:grid-cols-2">
+      <div class="aspect-[3/4] bg-blushclay">
+        <img id="s-img" src alt class="w-full h-full object-cover object-top">
+      </div>
+      <div class="p-8 flex flex-col justify-between gap-6">
+        <div>
+          <div class="flex items-start justify-between">
+            <span class="text-xs uppercase tracking-widest text-terracotta">Salon Piece</span>
+            <button type="button" onclick="document.getElementById(&#39;salon-modal&#39;).close()" aria-label="Close">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <h3 id="s-title" class="font-serif text-2xl text-bark mt-2"></h3>
+          <p id="s-price" class="text-sm font-medium text-terracotta mt-2"></p>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-widest text-clay block mb-3">Choose Size</span>
+          <div id="s-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="d86c56d8738552e9===../../images/womens_embroidered_lehenga.jpg|||72900cc0db8ba087===../../images/womens_red_satin_dress.jpg|||30d124e1860f54fc===../../images/womens_offwhite_coord.jpg|||83e44484051bf9f6===../../images/mens_french_cuff_shirt.jpg|||adce723eb19692f7===../../images/womens_chocolate_blazer_dress.jpg|||bda3df160dc67e8a===../../images/mens_midnight_blue_shirt.jpg|||080e52a2973d9766===../../images/womens_black_gold_coord.jpg|||8f93f30449d645f1===../../images/mens_white_maroon_shirt.jpg|||9aea011badae12be===../../images/womens_light_brown_vest.jpg">
+    const SALON = [
+      { title: 'Blush Embroidered Lehenga', price: 8999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrALzFU1MZb6l3F7yHrCwszUv5zytsy4JoKDqPK_Vmk6k3ZT_PHX0-nwThdFS_jSKFZp_YhnRE4wVj__ZCmBW-cApuI97RDcrctpFxldNhbggxsthPOTSFUnrVj7ujsuorAfq367qL86HsOP4pdprDfYMgHkkZFG_qVNYIPZ_HXqEocXK8PSLckc6B3VDhSuo2ktFu3FotB8JZH8-Tmx4Wf56h1BKlEkqAgHkfDixElGNVD6eA0jgNc6fnKYLCxIs3XIF5mw', sizes: ['XS','S','M','L'] },
+      { title: 'Crimson Draped Satin Midi', price: 4999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA28GTK8lSbrevgXo9ET7O6HqGXyMVATHe9mwG2j2FaJHEV_67yJeO5z0AXgqGXTGqKPAvgyO_XK-KNJhbBBqZckKmqG1UpIS8vQ9nWq_azp7uxMVv1alMvFWnwfX-OGVc0Wnse27XD9vKNe6gfDgYp0o46o4NxtV_brV0CL9rbtiSyPhjy7z6jZGbdtR5LrPGsbFdh52COg0u60cs2F7jJkT6RgfDDDfOgwM1vIglpbzYD87omtqc19yByiDdr-Zk', sizes: ['XS','S','M','L'] },
+      { title: 'Off-White Woollen Co-ord', price: 4999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDdF53WSviiKGHOWlQd0jjBfWA78AkEpKB0kUA-JpKzEn--IBbDG4ErU_LgKsbMi2tzTI3B5ayg2eoU-qMzkPt8iyXJLIv1sr32kTj6PKPhqqsn1XlYrEK4Ly0Nr78YpsZnjxWqBLhxyhSPB3SSiNTqJsZ8Xh5g3fdXKcL9wNqUR_2NYuKect0-iebeg1CzakM_MBHb-lNgPVu0XoxCBVMhaJCbH5cUUivvpcqszmQUWv1EM2wUltT5OawuwLnZJw', sizes: ['XS','S','M','L'] },
+      { title: 'Emerald French Cuff Shirt', price: 3999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwdD6OtipV34I3p-nU6PUEncyVRs3Ah_d9AV0CLCGz2TDBypYL6HihOhnfxZwc1KbOxk_4nMMurHc5ss1rd4rV2RcbcHTmOuDje6T5QJWWuG48SmAki67hWvH5GWxqPAuwRjHILKiOIbdgKhhbnwNPXH5ksWmw9IEBNv8fe-PpIvyvZAgy7AG0S8d_7sFhAQWmQx0rJnrhOnD80nLSKRDWewN7pMdzVIzBnz8Y-yxVQ32rTREvSHLNfGC3OatgesY', sizes: ['38','40','42','44'] },
+      { title: 'Chocolate Blazer Dress', price: 4999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgXlkTcBTrIccVHsy1EvZX5PV8PrWLIdhqatg3ww8IwNZMKTFwfPqpvz84ZLfovzaJGs4LXZrCkNnXbzauxfY1xOWCRh6w0msuqqks2O9Wi-E4UTj0reC3u7zm4ch8TukO_-HCm83UeUmVjhQFFOpeNRdJ513oVmKXusnP6ZghUmdRBFzqYaBsyYLj2K01S5c4G4FOCsMlBzwMKzEoNECWki7xIQST91cbs_xC2-_1c42ezE9is_4tES9Sa46S8Tl5ZhjCpl06', sizes: ['XS','S','M','L'] },
+      { title: 'Midnight Blue French Cuff', price: 3999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEr7aHI8_PZjT-Xh5ffjgrMuM2FKJqpvxD-5jNWPQr7fLqEk1RljyyW3iz05orvXgzCuStmr7PwCaCLBZKAP0UvMZ5Zm-U8OQUzJbcimPvsOEZwuSoDPnU3GmzvCempTNuek8ju7zamITmB_3gdUW3tYg0E1D-b5kbnyp_vuegELB-GkUnTf1wT7ZHCCI5aFp0_uNja_DIg-5_zglEifxWCIdW2bsgCfbLNFPuQLKEuFB_bV4YW4NzuurfpvuQLVgCKg', sizes: ['38','40','42','44'] },
+      { title: 'Black & Gold Woollen Set', price: 5499, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuFyaO1q6bdsmyL8p08pXVNsk7pQDUb3caU3PQ-UrJSQm1DcVrt03BImUQ5AW9TkiIsqvao-DnbFLvLqksCrgmQN-PJVO1T12IhGTkEYiCi9QJuRj3m0PvrdS1YML6jq3mxWuL2Mm-Qs7l-H47poLGvKERNI9TOXiH4PMomCxPbLQuTuAaBFpxbtkYW1P7_LnB8inQDWgCJUuKVAhUm2k6ITiFEmYpBKzhcsJMRZXSZKdiBR9c9HYWfJH2LKH0Rgmc', sizes: ['XS','S','M','L'] },
+      { title: 'White & Maroon Shirt', price: 3999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB54uTZYPfCy4AVVil1A5q_AXKIEqA2avn6hAcgJH31G5UhIzpa9-bV2DJgi1L1_-jQ95bGd-OAakzwPTL6nG5jpmJb6U-cuOS9NcYnGBB5wamaJiALqY2LvYzMds33eWhpnxhLswNwyi6CS2ykaIJ1JmKIdZifPxjugDsPeBjx8aShVf1swtVljSfqJt87R3CfFVFsC-gt6wASOwhyTVn8_hB5mvaBIGetxPv4kkW014RTMRf80ZlRcN3iAFs6_x4a', sizes: ['38','40','42','44'] },
+      { title: 'Camel Sleeveless Vest', price: 3999, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCrFh-2f10aKcaMxNTsz826cJQn3rjq7ctu29ByyWZM3Fknig3FMtJ-FnUeQ6is_TOaL7oIoojBTbhVZ9fV9R-1oLuguSzxd_iKVE-DKgHVH5nsTQpsflIPAqLMyXLDZJ6doSGIFkXXkixiAiFUBBISDg5MUkDHqX2CHpkVGus2ozlul2yJp2sxTHKxmCLtwIMtt78ABzULA5sHkrdrVuv8u6Ysjn7vL1N3d3V6Y93UuMkqeh6LUkpyKZECiUd_qL2_', sizes: ['XS','S','M','L'] }
+    ];
+
+    let bagCount = 0;
+    function openSalonModal(idx) {
+      const item = SALON[idx];
+      document.getElementById('s-img').src = item.img;
+      document.getElementById('s-title').textContent = item.title;
+      document.getElementById('s-price').textContent = '₹' + item.price.toLocaleString('en-IN');
+      document.getElementById('s-sizes').innerHTML = item.sizes.map(s => `
+        <button type="button" onclick="bagCount++; document.getElementById('bag-count').textContent = bagCount; document.getElementById('salon-modal').close();" class="px-4 py-2 rounded-full border border-bark text-xs hover:bg-terracotta hover:border-terracotta hover:text-sandstone transition-colors">${s}</button>
+      `).join('');
+      document.getElementById('salon-modal').showModal();
+    }
+
+    document.getElementById('salon-grid').innerHTML = SALON.map((item, idx) => `
+      <button type="button" onclick="openSalonModal(${idx})" class="text-left group">
+        <div class="aspect-[3/4] overflow-hidden bg-blushclay mb-4">
+          <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" />
+        </div>
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-serif text-xl text-bark group-hover:text-terracotta transition-colors">${item.title}</h3>
+          <span class="text-sm text-clay">₹${item.price.toLocaleString('en-IN')}</span>
+        </div>
+      </button>
+    `).join('');
+  </script>
+
+
+</body></html>
