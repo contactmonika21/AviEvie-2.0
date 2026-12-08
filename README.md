@@ -7,3 +7,4 @@ Work on improving and redesigning [avievie.com](https://www.avievie.com/).
 - [mockups/](mockups/): full-page images of the three homepage directions
 - [assets/photos/](assets/photos/): placeholder model photos (web size) used in the mockups
 - [stitch/](stitch/): designs G, H, I and the design system from Monika (Stitch exports)
+- [brand/](brand/): AV monogram + AVIÉVIE wordmark logo as SVG (dark, light, champagne, on-ivory)
