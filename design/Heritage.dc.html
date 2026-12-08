@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=DM+Sans:wght@400;500&amp;family=Inter:wght@400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F3EBDD}
 a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
@@ -45,7 +45,7 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 
 <section style="background: #1F3B2D; color: #F3EBDD; margin-top: 0">
 <div style="max-width: 1360px; margin: 0 auto; padding: 22px 40px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 14px">
-<span>Cash on delivery</span><span>Free shipping over ₹[AMOUNT]</span><span>[N]-day easy returns</span><span>Chat with us on WhatsApp</span>
+<span>Cash on delivery</span><span>Free shipping over <span style="font-family: Inter, system-ui, sans-serif">₹</span>[AMOUNT]</span><span>[N]-day easy returns</span><span>Chat with us on WhatsApp</span>
 </div>
 </section>
 
@@ -59,7 +59,7 @@ a{color:#1F3B2D;text-decoration:none}a:hover{color:#9A4E2C}
 <a href="#" style="display: flex; flex-direction: column; gap: 10px; background: #FBF6EE; padding: 12px 12px 18px; border-radius: 6px">
 <div style="width: 100%; aspect-ratio: 4 / 5; background: {{p.tint}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #5E5443; font-size: 13px">Product photo</div>
 <span style="font-size: 15px; line-height: 1.4; padding: 0 4px">{{p.name}}</span>
-<span style="font-size: 15px; color: #9A4E2C; padding: 0 4px">₹[PRICE]</span>
+<span style="font-size: 15px; color: #9A4E2C; padding: 0 4px"><span style="font-family: Inter, system-ui, sans-serif">₹</span>[PRICE]</span>
 </a>
 </sc-for>
 </div>
