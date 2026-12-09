@@ -287,6 +287,11 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 
+  /* Larger hit areas without moving anything */
+  .link, .crumbs a, .site-footer li a, .rm { position: relative; }
+  .link::before, .crumbs a::before, .site-footer li a::before, .rm::before { content: ""; position: absolute; inset: -12px -8px; }
+  .site-footer li a { display: inline-block; }
+  .chip { min-height: 44px; display: inline-flex; align-items: center; }
   /* Touch gallery, lightbox, sheet, buy bar */
   .gal-m { display: none; min-width: 0; }
   .car { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 8px; }
@@ -370,9 +375,10 @@
     .gal { grid-template-columns: 1fr; }
     .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); order: 2; }
     .zoom { cursor: default; }
-    .co { grid-template-columns: 1fr; gap: 32px; }
+    .co { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .co > * { min-width: 0; }
     .summary { position: static; }
-    .fields { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     .grid { gap: 12px; }
@@ -743,7 +749,8 @@
     var list = PRODUCTS.filter(function (p) {
       var okC = shop.cat === 'all' || (shop.cat === 'ethnic' ? p.ethnic : p.gender === shop.cat);
       var okT = shop.type === 'all' || p.type === shop.type;
-      var okQ = !q || (p.name + ' ' + p.type + ' ' + p.gender).toLowerCase().indexOf(q) > -1;
+      var hay = (p.name + ' ' + p.type + ' ' + p.gender + (p.ethnic ? ' ethnic' : '')).toLowerCase();
+      var okQ = !q || q.split(/\s+/).every(function (t) { return new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(hay); });
       return okC && okT && okQ;
     });
     if (shop.sort === 'low') list.sort(function (a, b) { return a.price - b.price; });
@@ -1010,7 +1017,7 @@
     closeMenu();
     var anchor = null, title = 'Avievie | Quiet craft, modern lines';
     if (h.indexOf('product-') === 0) { show('product'); renderProduct(h.slice(8)); title = null; }
-    else if (h === 'shop' || h.indexOf('shop-') === 0) { show('shop'); shop.cat = h === 'shop' ? 'all' : h.slice(5); if (!/^(women|men|ethnic)$/.test(shop.cat)) shop.cat = 'all'; shop.type = 'all'; renderShop(); title = 'Shop | Avievie'; }
+    else if (h === 'shop' || h.indexOf('shop-') === 0) { show('shop'); var prevCat = shop.cat; shop.cat = h === 'shop' ? 'all' : h.slice(5); if (!/^(women|men|ethnic)$/.test(shop.cat)) shop.cat = 'all'; if (prevCat !== shop.cat) shop.type = 'all'; renderShop(); title = 'Shop | Avievie'; }
     else if (h === 'checkout') { show('checkout'); renderCheckout(); title = 'Checkout | Avievie'; }
     else if (h === 'order') { show('order'); renderOrder(); title = 'Your order | Avievie'; }
     else { show('home'); anchor = h && document.getElementById(h) ? h : null; }
