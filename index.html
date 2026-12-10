@@ -460,6 +460,12 @@
     .heart { top: 12px; right: 12px; }
     .announce { font-size: 12.5px; padding-inline: 48px; }
   }
+  .head-actions .wl { min-width: 44px; justify-content: center; }
+  @media (max-width: 380px) { .site-footer .wrap { grid-template-columns: minmax(0, 1fr); } .site-footer .wrap > * { min-width: 0; } }
+  @media (max-width: 860px), (hover: none) {
+    .site-footer ul { gap: 0; }
+    .site-footer li a, .site-footer li span { display: inline-flex; align-items: center; min-height: 44px; }
+  }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 
@@ -696,6 +702,7 @@
   var CFG = {
     FREE_SHIP_OVER: 4999,   // free shipping above this amount (after discount)
     SHIP_FEE: 149,          // shipping fee below that amount
+    MAX_QTY: 5,             // most of one piece per order
     WHATSAPP: ''            // your WhatsApp number with country code, digits only, e.g. 919876543210
   };
   var COUPONS = {
@@ -742,7 +749,11 @@
   function loadBag() {
     try {
       var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (d && Array.isArray(d.items)) { bag = d.items.filter(function (i) { return find(i.slug) && i.qty > 0 && i.size; }); coupon = COUPONS[d.coupon] ? d.coupon : null; }
+      if (d && Array.isArray(d.items)) {
+        bag = d.items.filter(function (i) { var p = i && find(i.slug); return p && sizesOf(p).indexOf(i.size) > -1 && Math.floor(i.qty) > 0; })
+          .map(function (i) { return { slug: i.slug, size: i.size, qty: Math.min(CFG.MAX_QTY, Math.floor(i.qty)) }; });
+        coupon = COUPONS[d.coupon] ? d.coupon : null;
+      } else { bag = []; coupon = null; }
     } catch (e) {}
   }
   function saveBag() { try { localStorage.setItem(KEY, JSON.stringify({ items: bag, coupon: coupon })); } catch (e) {} }
@@ -822,10 +833,11 @@
     if (currentView === 'checkout') renderCheckout(bag.length > 0);
   }
   var lastFocus = null;
-  function openBag() { lastFocus = document.activeElement; couponMsg = null; renderBagUI(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden', 'false'); lockScroll(); var b = $('#drawer header button'); if (b) b.focus(); }
+  function openBag() { closeFilters(); lastFocus = document.activeElement; couponMsg = null; renderBagUI(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#drawer').setAttribute('aria-hidden', 'false'); lockScroll(); var b = $('#drawer header button'); if (b) b.focus(); }
   function closeBag() { $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#drawer').setAttribute('aria-hidden', 'true'); lockScroll(); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } }
   function addToBag(slug, size) {
     var f = bag.filter(function (i) { return i.slug === slug && i.size === size; })[0];
+    if (f && f.qty >= CFG.MAX_QTY) { toast('You can add up to ' + CFG.MAX_QTY + ' of one piece. Message us for larger orders.'); renderBagUI(); openBag(); return; }
     if (f) f.qty++; else bag.push({ slug: slug, size: size, qty: 1 });
     saveBag(); couponMsg = null; renderBagUI(); openBag();
   }
@@ -933,7 +945,7 @@
     $('#fFoot').innerHTML = '<button class="btn btn-solid" type="button" data-act="close-filters">Show ' + n + (n === 1 ? ' piece' : ' pieces') + '</button><button class="btn btn-line" type="button" data-act="clear-filters">Clear all</button>';
   }
   var fLast = null;
-  function openFilters() { fLast = document.activeElement; renderFilters(); $('#fdrawer').classList.add('on'); $('#scrim').classList.add('on'); $('#fdrawer').setAttribute('aria-hidden', 'false'); lockScroll(); var b = $('#fdrawer header button'); if (b) b.focus(); }
+  function openFilters() { if ($('#drawer').classList.contains('on')) closeBag(); fLast = document.activeElement; renderFilters(); $('#fdrawer').classList.add('on'); $('#scrim').classList.add('on'); $('#fdrawer').setAttribute('aria-hidden', 'false'); lockScroll(); var b = $('#fdrawer header button'); if (b) b.focus(); }
   function closeFilters() { if (!$('#fdrawer').classList.contains('on')) return; $('#fdrawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#fdrawer').setAttribute('aria-hidden', 'true'); lockScroll(); if (fLast && fLast.focus) { try { fLast.focus(); } catch (e) {} } }
 
   /* ---------- Product page ---------- */
@@ -1068,13 +1080,14 @@
   /* ---------- Checkout ---------- */
   var STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Jammu and Kashmir','Chandigarh','Puducherry','Other'];
   var formVals = {};
+  var FIELD_MAX = { email: 100, phone: 16, name: 80, addr1: 120, addr2: 120, city: 50, pin: 6 };
   function fieldHTML(id, label, opts) {
     opts = opts || {};
     var v = formVals[id] || '', req = opts.req !== false;
     var lab = esc(label) + (req ? ' *' : ' <small>(optional)</small>');
     var input = opts.select
       ? '<select id="f-' + id + '" name="' + id + '" ' + (req ? 'required' : '') + ' autocomplete="' + (opts.ac || 'off') + '"><option value="">Select</option>' + STATES.map(function (s) { return '<option' + (v === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>'
-      : '<input id="f-' + id + '" name="' + id + '" type="' + (opts.type || 'text') + '" value="' + esc(v) + '" ' + (opts.inputmode ? 'inputmode="' + opts.inputmode + '" ' : '') + 'autocomplete="' + (opts.ac || 'off') + '">';
+      : '<input id="f-' + id + '" name="' + id + '" type="' + (opts.type || 'text') + '" value="' + esc(v) + '" maxlength="' + (FIELD_MAX[id] || 120) + '" ' + (opts.inputmode ? 'inputmode="' + opts.inputmode + '" ' : '') + 'autocomplete="' + (opts.ac || 'off') + '">';
     return '<div class="field' + (opts.full ? ' full' : '') + '"><label for="f-' + id + '">' + lab + '</label>' + input + (opts.why ? '<span class="why">' + opts.why + '</span>' : '') + '<span class="err" id="e-' + id + '" role="alert"></span></div>';
   }
   function renderCheckout(onlySummary) {
@@ -1123,7 +1136,7 @@
       ['addr1', /\S[\s\S]{4,}/, 'Enter your street address.'],
       ['city', /\S{2,}/, 'Enter your city.'],
       ['state', /\S/, 'Choose your state.'],
-      ['pin', /^\d{6}$/, 'Enter a 6-digit PIN code.']
+      ['pin', /^[1-9]\d{5}$/, 'Enter a valid 6-digit PIN code.']
     ];
     rules.forEach(function (r) { var val = (v[r[0]] || '').replace(/[\s-]/g, ''); if (r[0] === 'name' || r[0] === 'addr1' || r[0] === 'city') val = v[r[0]] || ''; if (r[1].test(val)) good(r[0]); else bad(r[0], r[2]); });
     if (first) first.focus();
@@ -1186,8 +1199,12 @@
   function closeMenu() { $('#nav').classList.remove('on'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
   function route() {
     if (!lbEl.hidden) { lbEl.hidden = true; lockScroll(); }
-    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var h = location.hash.replace(/^#/, '');
+    try { h = decodeURIComponent(h); } catch (er) { h = ''; }
+    if (/^(product-|shop|checkout$|order$|wishlist$)/i.test(h)) h = h.toLowerCase();
     closeMenu(); closeSearch(); closeFilters();
+    if ($('#drawer').classList.contains('on')) closeBag();
+    if (sheet && sheet.open) { sheet.close(); lockScroll(); }
     var anchor = null, title = 'Avievie | Quiet craft, modern lines';
     if (h.indexOf('product-') === 0) { show('product'); renderProduct(h.slice(8)); title = null; }
     else if (h === 'shop' || h.indexOf('shop-') === 0) {
@@ -1221,7 +1238,7 @@
     switch (act) {
       case 'open-bag': openBag(); break;
       case 'close-bag': closeBag(); break;
-      case 'inc': bag[i].qty++; saveBag(); couponMsg = null; renderBagUI(); break;
+      case 'inc': if (bag[i].qty >= CFG.MAX_QTY) { toast('Up to ' + CFG.MAX_QTY + ' of one piece per order.'); break; } bag[i].qty++; saveBag(); couponMsg = null; renderBagUI(); break;
       case 'dec': bag[i].qty--; if (bag[i].qty < 1) bag.splice(i, 1); saveBag(); couponMsg = null; renderBagUI(); break;
       case 'remove': bag.splice(i, 1); saveBag(); couponMsg = null; renderBagUI(); break;
       case 'coupon-remove': coupon = null; couponMsg = null; saveBag(); renderBagUI(); break;
@@ -1282,6 +1299,17 @@
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if ($('#drawer').classList.contains('on')) closeBag(); closeFilters(); closeMenu(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var box = $('#drawer').classList.contains('on') ? $('#drawer') : $('#fdrawer').classList.contains('on') ? $('#fdrawer') : null;
+    if (!box) return;
+    var f = $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', box).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   $('#scrim').addEventListener('click', function () { closeBag(); closeFilters(); });
   document.addEventListener('change', function (e) {
     var c = e.target.closest ? e.target.closest('input[data-f]') : null; if (!c) return;
@@ -1322,6 +1350,11 @@
     if (currentView === 'shop') { shop.q = qIn.value; renderShop(); }
   });
   qIn.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSearch(); else if (e.key === 'Enter') { e.preventDefault(); commitSearch(); } });
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === null) { loadBag(); renderBagUI(); }
+    if (e.key === WKEY || e.key === null) { wish = lsGet(WKEY, []).filter(function (sl) { return find(sl); }); updateWishUI(); }
+  });
 
   /* ---------- Init ---------- */
   $('#freeShip').textContent = money(CFG.FREE_SHIP_OVER);

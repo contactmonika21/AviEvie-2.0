@@ -21,6 +21,8 @@ What can go wrong on Avievie, and on any high-end fashion store like it.
 
 Ranked by how much damage they do to a customer or to the business.
 
+**Fix status (2026-12-10).** A4 to A9, A11, A12 and the case-sensitivity note in A14 are fixed and re-tested (30 checks pass). A1, A2, A3, A10, A13 and the photo and colour notes in A14 need your data or a decision, or a backend, so they are open. The "Tested" results in Part B were recorded before the fixes; the rows affected are marked "fixed".
+
 ### A1. Placeholder text is visible to customers (Blocker, Tested)
 Product pages show `Model is wearing size [SIZE] and is [HEIGHT] tall`, `[N]-day easy returns`, `Fabric: [FABRIC]`, `Care: [CARE INSTRUCTIONS]`. The size guide shows `[cm] / [in]`. The footer shows `GSTIN [NUMBER]`.
 - **Why it matters:** for a luxury label, brackets in the copy read as an unfinished or untrustworthy shop. A missing return period and missing fabric details are also what buyers check before paying a premium.
@@ -36,50 +38,58 @@ Placing an order builds a WhatsApp message and keeps the order in `sessionStorag
 Terms, Privacy, Journal, Read our story and Instagram show a "opens with the shop" message. The checkout collects name, phone, email and address.
 - **Why it matters:** collecting personal data without a privacy notice and stated returns terms is a legal and trust risk. Check the exact requirements for India (for example the DPDP Act 2023 and the Consumer Protection (E-Commerce) Rules 2020) with a lawyer.
 
-### A4. Malformed link breaks routing (Medium, Tested)
+### A4. Malformed link breaks routing (Medium, Tested) **FIXED**
 Opening `index.html#%E0%A4%A` throws `URI malformed` and the page does not update. Pasted or mangled links, chat apps and some scrapers produce such URLs.
 - **Fix:** wrap `decodeURIComponent` in try/catch and fall back to home.
+- **Done:** a bad link now opens the home page with no error.
 
-### A5. Nothing limits quantity or checks stored data (Medium, Tested)
+### A5. Nothing limits quantity or checks stored data (Medium, Tested) **FIXED**
 - You can press "+" past 150 and reach a bag total of ₹6,79,349.
 - Edited storage is trusted: a quantity of `1.5` and `1000000000` and a size `ZZ` were all accepted, giving a total of ₹24,99,00,00,04,498.50.
 - **Why it matters:** a typo or a bored visitor can build an absurd order. Once real payment exists, prices must be calculated on the server, never taken from the browser.
 - **Fix:** whole numbers only, a cap (for example 1 to 5 per piece, lower for limited runs), and drop sizes the product does not offer.
+- **Done:** a cap of 5 per piece (`CFG.MAX_QTY` in the config block), and saved bags are cleaned on load: whole numbers only, unknown sizes and products dropped. Server-side price checks are still needed once payment exists.
 
-### A6. Two tabs overwrite each other's bag (Medium, Tested)
+### A6. Two tabs overwrite each other's bag (Medium, Tested) **FIXED**
 Tab A and tab B open on the same site. Adding an item in B does not appear in A (count stays 0, even after opening the bag). When each of two tabs added a different piece, a reload showed only one piece.
 - **Fix:** listen for the `storage` event and re-read the bag before every write.
+- **Done:** the bag and the wishlist update in every open tab.
 
-### A7. Keyboard focus escapes the bag and filter panels (Medium, Tested)
+### A7. Keyboard focus escapes the bag and filter panels (Medium, Tested) **FIXED**
 The panels are marked as modal, but pressing Tab moves focus to the page behind after the first stop. The bag and the filters can also be open at the same time.
 - **Why it matters:** keyboard and screen-reader users lose their place. It is also an accessibility compliance gap.
 - **Fix:** trap focus inside the open panel, make the rest of the page inert, and allow one panel at a time.
+- **Done:** Tab and Shift+Tab stay inside the open panel, and opening one closes the other. The rest of the page is not marked inert, so a screen reader can still reach it; a screen-reader test is still needed.
 
-### A8. Browser Back leaves a panel open (Low to Medium, Tested)
+### A8. Browser Back leaves a panel open (Low to Medium, Tested) **FIXED**
 With the bag or the size sheet open, pressing Back changes the page underneath but the panel stays open and the page stays scroll-locked.
 - **Fix:** close the bag and size sheet in the route handler (the search bar and filters already close).
+- **Done:** Back closes both and unlocks scrolling.
 
-### A9. Checkout is looser than the product page (Low, Tested)
+### A9. Checkout is looser than the product page (Low, Tested) **FIXED**
 - PIN `000000` is accepted at checkout, but the product page's delivery check rejects PINs starting with 0.
 - No maximum length: a 500-character name and a name containing HTML both pass (they are shown as plain text, so no script runs, but a very long order message may not fit in a WhatsApp link).
 - Phone `+91 98765 43210` and an email with spaces are accepted (tidied before use).
 - **Fix:** share one PIN rule, add length limits.
+- **Done:** PINs starting with 0 are rejected at checkout, and fields have limits (name 80, address 120, city 50, email 100, phone 16).
 
 ### A10. Search engines and link previews see one page (High for a shop, By design)
 Pages are `#product-...` hash routes on one HTML file. Search engines treat all of them as the home page, so no product can rank. Social and chat previews always show the home page. Other gaps: the `og:image` path is relative (previews need a full URL), and there is no canonical link, sitemap, robots file or product structured data. With JavaScript off, the shop and nav menus are empty and only the static home sections show.
 - **Fix:** real URLs per product (static pages generated at build time, or a platform such as Shopify), plus structured data.
 
-### A11. Small tap targets on phones (Low, Tested)
+### A11. Small tap targets on phones (Low, Tested) **FIXED**
 The header wishlist heart is 23px wide. Footer links are about 22px tall. Everything else on the shop page met a 40px target.
+- **Done:** the heart is 44px wide and footer links are 44px tall on phones and touch screens.
 
-### A12. Very small screens (Low, Tested)
+### A12. Very small screens (Low, Tested) **FIXED**
 No sideways scroll at 320px. At 280px every page is about 18px too wide.
+- **Done:** the footer now stacks to one column on narrow screens. No sideways scroll at 280, 320 or 360px on home, shop, product, wishlist and checkout.
 
 ### A13. Business rule to decide: coupon removes free shipping (Low, Tested)
 A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) is below the ₹4,999 threshold, so ₹149 shipping appears: total ₹4,648 instead of ₹4,999. Pick whether the threshold applies before or after discounts, and say so on the page.
 
 ### A14. Smaller notes (Low, Tested)
-- A product link in capitals (`#product-RED-SATIN-...`) goes to the shop, and `#SHOP` goes home. Links are case-sensitive.
+- ~~Links were case-sensitive.~~ Fixed: `#SHOP` and `#Product-RED-SATIN-...` now work.
 - Photos 2 to 4 of each product are crops of one photo. Premium buyers expect separate detail shots (fabric, back, close-up), and the label "photo 2 of 4" suggests they are.
 - Colour filter groups are guessed from product names.
 - Bag, wishlist and recent items live in the browser. Browsers can clear this storage, and Safari may clear it for sites not visited for about a week. Customers lose their bag.
@@ -95,8 +105,8 @@ A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) i
 | `#product-` (empty) | Goes to `#shop` | Tested |
 | `#shop-women-<unknown type>`, `#shop-women-dresses-extra` | Women list, unfiltered | Tested |
 | `#shop-men-dresses` (type the category does not have) | Men list, 5 pieces; the filter is dropped | Tested |
-| `#SHOP`, `#product-UPPERCASE` | Home, and shop | Tested |
-| Malformed `%` escape in the link | Error, page does not update | Tested (A4) |
+| `#SHOP`, `#product-UPPERCASE` | Work (fixed) | Tested |
+| Malformed `%` escape in the link | Opens home, no error (fixed) | Tested |
 | `#checkout` with empty bag | "Your bag is empty", no form | Tested |
 | `#order` with no order in this tab | "No order yet" and a link to the shop | Tested |
 | Reload on `#order` | Order is still shown (same tab) | Tested |
@@ -113,9 +123,9 @@ A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) i
 | Press Escape with the bag open | Closes | Tested |
 | Corrupt bag data in storage | Ignored, empty bag, no crash | Tested |
 | Bag holds a product that no longer exists | Dropped | Tested |
-| Quantity 150+ | Allowed (A5) | Tested |
-| Fractional or huge quantity, unknown size in storage | Accepted (A5) | Tested |
-| Two tabs | Out of sync (A6) | Tested |
+| Quantity above 5 | Stopped with a message (fixed) | Tested |
+| Fractional or huge quantity, unknown size in storage | Cleaned on load (fixed) | Tested |
+| Two tabs | Stay in sync (fixed) | Tested |
 | Storage blocked (private window) | Reads and writes are wrapped in try/catch; works for the visit only | By design |
 | Price changes after an item is in the bag | Bag always uses current prices; the customer sees the new total | By design |
 
@@ -141,12 +151,12 @@ A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) i
 | Phone with 9 digits, letters, or `0000000000` | Rejected | Tested |
 | Phone with `+91` and spaces | Accepted | Tested |
 | PIN with 5 digits | Rejected | Tested |
-| PIN `000000` | Accepted (A9) | Tested |
+| PIN `000000` or starting with 0 | Rejected (fixed) | Tested |
 | Name with 1 character | Rejected | Tested |
 | Name in Devanagari | Accepted | Tested |
 | Name with `<b>` tags, quotes, `&`, `₹` | Kept as typed in the message; no HTML is run | Tested |
 | Address of only spaces | Rejected | Tested |
-| Name of 500 characters | Accepted (A9) | Tested |
+| Name of 500 characters | Limited to 80 (fixed) | Tested |
 | Submit twice quickly | The form is replaced after the first submit, so a second order cannot be sent | Tested |
 | State list | 34 entries plus the "Select" prompt | Tested |
 | Payment methods | Radio buttons only; no payment is taken | Gap |
@@ -182,7 +192,7 @@ A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) i
 | Case | Result | Status |
 |---|---|---|
 | Sideways scroll at 320px (home, shop, product, wishlist, bag) | None | Tested |
-| Sideways scroll at 280px | 18px | Tested (A12) |
+| Sideways scroll at 280px | None after the fix | Tested |
 | 2560px wide screen | Content stops at 1520px, 4 columns | Tested |
 | 200% root text size | No sideways scroll | Tested |
 | Very long product name on a phone | Wraps, no overflow | Tested |
@@ -205,7 +215,7 @@ A ₹4,999 piece ships free. With `WELCOME10` the discounted amount (₹4,499) i
 | Buttons and links without a name | None |
 | Form fields without a label | None |
 | One main heading per view | Yes (shop view) |
-| Focus trap in panels | **Fails** (A7) |
+| Focus trap in panels | Passes after the fix (A7); screen readers not tested |
 | Screen reader reading order | Not tested |
 
 ### B9. Performance snapshot
@@ -303,9 +313,9 @@ This site is a front end with sample data. The items below do not exist yet, but
 - [ ] Set the WhatsApp number or remove the button
 
 **Before real traffic**
-- [ ] Quantity cap and stored-data checks (A5)
-- [ ] Focus trap and one panel at a time (A7), Back button fix (A8)
-- [ ] Bag sync between tabs (A6), malformed-link guard (A4)
+- [x] Quantity cap and stored-data checks (A5)
+- [x] Focus trap and one panel at a time (A7), Back button fix (A8)
+- [x] Bag sync between tabs (A6), malformed-link guard (A4)
 - [ ] Real URLs per product and complete share tags (A10)
 - [ ] Real detail photos for each piece
 - [ ] Test on iPhone Safari, Android Chrome, one low-end phone
@@ -319,4 +329,4 @@ This site is a front end with sample data. The items below do not exist yet, but
 - [ ] COD controls and returns process written down
 - [ ] Order status messages to customers
 
-I can fix the code items in A4 to A9 and A11 if you want. Each is a small change, and I would add a regression check for it.
+The code fixes (A4 to A9, A11, A12) are done. What is left needs your content, a decision, or a backend.
